@@ -11,5 +11,5 @@
 </script>
 
 {#if DialogComponent}
-  <svelte:component this={DialogComponent} {searchId} />
+  <DialogComponent {searchId} />
 {/if}
