@@ -1,4 +1,3 @@
-import type { AstroIntegration } from "astro";
 import type * as mdast from "mdast";
 import remarkDirective from "remark-directive";
 import type * as unified from "unified";
@@ -9,7 +8,7 @@ import { makeComponentNode } from "./utils/makeComponentNode";
 const AsideTagname = "AutoImportedAside";
 
 export const asideAutoImport: Record<string, [string, string][]> = {
-  "../src/components/Aside.astro": [["default", AsideTagname]],
+  "./src/components/Aside.astro": [["default", AsideTagname]],
 };
 
 /**
@@ -73,19 +72,9 @@ function remarkAsides(): unified.Plugin<[], mdast.Root> {
 }
 
 /**
- * Astro integration that sets up the remark plugin and auto-imports the `<Aside>` component everywhere.
+ * Remark plugins that turn `:::note` style directives into auto-imported `<Aside>` components.
+ * Pass these to `unified({ remarkPlugins })` in astro.config.mjs; MDX inherits them.
  */
-export function astroAsides(): AstroIntegration {
-  return {
-    name: "@astrojs/asides",
-    hooks: {
-      "astro:config:setup": ({ updateConfig }) => {
-        updateConfig({
-          markdown: {
-            remarkPlugins: [remarkDirective, remarkAsides()],
-          },
-        });
-      },
-    },
-  };
+export function asidesRemarkPlugins() {
+  return [remarkDirective, remarkAsides()];
 }

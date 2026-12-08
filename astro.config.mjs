@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config";
+import { unified } from "@astrojs/markdown-remark";
 import AutoImport from "astro-auto-import";
 import mdx from "@astrojs/mdx";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -9,11 +10,8 @@ import svelte from "@astrojs/svelte";
 import tailwindcss from "@tailwindcss/vite";
 // import netlify from "@astrojs/netlify/static";
 
-import { asideAutoImport, astroAsides } from "./integrations/astro-asides";
+import { asideAutoImport, asidesRemarkPlugins } from "./integrations/astro-asides";
 
-const linkPreviewAutoImport = {
-  "../src/components/LinkPreview.astro": [["default", "LinkPreview"]],
-};
 import rehypeAutolinkConfig from "./plugins/rehype-autolink-heading-config";
 import rehypeExternalLinkConfig from "./plugins/rehype-external-link-config";
 import rehypeFigure from "./plugins/rehype-figure";
@@ -23,13 +21,15 @@ import remarkReadingTime from "./plugins/remark-reading-time";
 export default defineConfig({
   site: "https://craftbyzen.com",
   markdown: {
-    rehypePlugins: [
-      rehypeSlug,
-      [rehypeAutolinkHeadings, rehypeAutolinkConfig],
-      [rehypeExternalLinks, rehypeExternalLinkConfig],
-      rehypeFigure,
-    ],
-    remarkPlugins: [remarkReadingTime],
+    processor: unified({
+      rehypePlugins: [
+        rehypeSlug,
+        [rehypeAutolinkHeadings, rehypeAutolinkConfig],
+        [rehypeExternalLinks, rehypeExternalLinkConfig],
+        rehypeFigure,
+      ],
+      remarkPlugins: [remarkReadingTime, ...asidesRemarkPlugins()],
+    }),
   },
   vite: {
     plugins: [tailwindcss()],
@@ -42,20 +42,11 @@ export default defineConfig({
   },
   integrations: [
     AutoImport({
-      imports: [asideAutoImport, linkPreviewAutoImport],
+      imports: [asideAutoImport],
     }),
     sitemap(),
     svelte(),
-    astroAsides(),
-    mdx({
-      rehypePlugins: [
-        rehypeSlug,
-        [rehypeAutolinkHeadings, rehypeAutolinkConfig],
-        [rehypeExternalLinks, rehypeExternalLinkConfig],
-        rehypeFigure,
-      ],
-      remarkPlugins: [remarkReadingTime],
-    }),
+    mdx(),
   ],
   // NOTE: Once we need redirects, we can use the adaptor
   // adapter: netlify(),
