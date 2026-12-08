@@ -198,17 +198,21 @@
     }, 100);
   }
 
-  // Watch for dialog open state changes
-  $effect(() => {
-    console.log('🔄 [SearchDialog] Dialog state changed:', { isOpen, searchId });
-    if (isOpen) {
-      console.log('🚀 [SearchDialog] Dialog opened, initializing...');
-      initializeAlgolia();
-      focusSearchInput();
-    } else {
-      console.log('🔒 [SearchDialog] Dialog closed');
-    }
-  });
+  // Initialize Algolia once the search container is in the DOM. The dialog content
+  // mounts after `isOpen` flips, so this can't run from an effect on `isOpen`.
+  function algoliaContainer(_node: HTMLElement) {
+    console.log('🚀 [SearchDialog] Search container mounted, initializing...');
+    initializeAlgolia();
+    focusSearchInput();
+
+    return {
+      destroy() {
+        console.log('🔒 [SearchDialog] Search container removed');
+        mutationObserver?.disconnect();
+        mutationObserver = null;
+      },
+    };
+  }
 
   onMount(() => {
     console.log('🏗️ [SearchDialog] Component mounted');
@@ -243,12 +247,6 @@
     document.addEventListener('keydown', handleKeydown);
     console.log('⌨️ [SearchDialog] Keyboard shortcut listener added');
     
-    // Initialize Algolia on mount if dialog is already open
-    if (isOpen) {
-      console.log('🚀 [SearchDialog] Dialog already open on mount, initializing Algolia');
-      initializeAlgolia();
-    }
-
     return () => {
       console.log('🧹 [SearchDialog] Component unmounting, cleaning up');
       document.removeEventListener('keydown', handleKeydown);
@@ -287,7 +285,7 @@
     </Dialog.Header>
     
     <div class="px-6 pb-4 max-h-[60vh] overflow-y-auto">
-      <div id={searchId} class="search-container"></div>
+      <div id={searchId} class="search-container" use:algoliaContainer></div>
     </div>
   </Dialog.Content>
 </Dialog.Root>
