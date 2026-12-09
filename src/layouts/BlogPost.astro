@@ -67,7 +67,7 @@ const newsletterSeriesTitle = newsletterSeriesData?.title ?? "";
   <BaseBody>
     <Header />
     <main>
-      <ProseArticle>
+      <ProseArticle class="prose--serif">
         {
           coverImage && (
             <figure>
@@ -98,7 +98,7 @@ const newsletterSeriesTitle = newsletterSeriesData?.title ?? "";
             </figure>
           )
         }
-        <div class="prose-measure mt-2 md:flex md:gap-4 md:items-baseline">
+        <div class="prose-measure mt-2 font-sans md:flex md:gap-4 md:items-baseline">
           <p class="mt-0 mb-0">📖 {minutesRead}</p>
           <p class="mt-0 mb-0 hidden md:block">•</p>
           <p class="mt-0 mb-0">
@@ -131,7 +131,7 @@ const newsletterSeriesTitle = newsletterSeriesData?.title ?? "";
         </div>
         <slot />
         <hr />
-        <div class="prose-measure italic dark:text-slate-300">
+        <div class="prose-measure font-sans italic dark:text-slate-300">
           {
             hasUpdatedDate ? (
               <p>
@@ -173,7 +173,7 @@ const newsletterSeriesTitle = newsletterSeriesData?.title ?? "";
                 method="post"
                 target="popupwindow"
                 onsubmit="window.open('https://buttondown.email/craftbyzen', 'popupwindow')"
-                class="embeddable-buttondown-form prose-measure flex max-w-full flex-col gap-2"
+                class="embeddable-buttondown-form prose-measure font-sans flex max-w-full flex-col gap-2"
               >
                 <label
                   class="text-slate-800 dark:text-slate-200 text-sm"

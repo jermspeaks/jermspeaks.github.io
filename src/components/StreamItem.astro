@@ -15,7 +15,7 @@ const { Content } = await render(item);
 ---
 
 <li class="px-0 py-4">
-  <ProseArticle class="prose--headings-mt-0">
+  <ProseArticle class="prose--headings-mt-0 prose--serif">
     <div
       class="grid grid-cols-1 md:grid-cols-8 gap-2 mb-8 text-slate-700 dark:text-slate-100"
     >
@@ -27,7 +27,7 @@ const { Content } = await render(item);
           >
         </div>
         <RelativeDate
-          class="italic text-sm"
+          class="font-sans italic text-sm"
           date={item.data.pubDate}
           options={{ hour: "numeric", minute: "numeric" }}
         />

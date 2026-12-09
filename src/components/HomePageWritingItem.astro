@@ -34,21 +34,21 @@ const { Content } = await render(item);
 <ProseArticle class="prose--feed line-clamp-8 md:line-clamp-10">
   <Content />
 </ProseArticle>
-<div class="flex gap-4 dark:text-white">
+<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 dark:text-white">
   <div>
     <a
-      class="my-4 font-semibold text-yellow-800 dark:text-yellow-500 hover:underline hover:text-purple-500 visited:text-amber-600 dark:visited:text-purple-300"
+      class="my-4 whitespace-nowrap font-semibold text-yellow-800 dark:text-yellow-500 hover:underline hover:text-purple-500 visited:text-amber-600 dark:visited:text-purple-300"
       href={`/blog/${id}/`}
     >
       Read More
     </a>
   </div>
-  <div class="flex gap-2">
+  <div class="flex flex-wrap gap-x-2">
     {
       Array.isArray(tags) &&
         tags.map((tag: string) => (
           <a
-            class="text-slate-600 dark:text-slate-400 italic font-light hover:underline hover:text-purple-500 visited:text-amber-600 dark:visited:text-purple-300"
+            class="whitespace-nowrap text-slate-600 dark:text-slate-400 italic font-light hover:underline hover:text-purple-500 visited:text-amber-600 dark:visited:text-purple-300"
             href={`/blog/tag/${tag}`}
           >
             {tag}
