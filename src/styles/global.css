@@ -371,6 +371,21 @@ h6 {
   margin-bottom: 0;
 }
 
+/* Article and stream body text in the serif; meta rows opt back out with font-sans */
+.prose.prose--serif {
+  font-family: var(--font-heading), Georgia, serif;
+}
+
+/* Home page feed (articles and streams): serif text with paragraph spacing */
+.prose.prose--feed {
+  font-family: var(--font-heading), Georgia, serif;
+}
+
+.prose.prose--feed :where(p) {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+}
+
 .prose :where(a) {
   color: #2563eb;
   text-decoration: underline;
