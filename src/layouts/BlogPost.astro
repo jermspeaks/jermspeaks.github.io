@@ -23,6 +23,7 @@ const {
   description,
   heroImage,
   heroImageAlt,
+  magazine,
   minutesRead,
   pubDate,
   tags,
@@ -67,7 +68,7 @@ const newsletterSeriesTitle = newsletterSeriesData?.title ?? "";
   <BaseBody>
     <Header />
     <main>
-      <ProseArticle class="prose--serif">
+      <ProseArticle class={magazine ? "prose--serif prose--magazine" : "prose--serif"}>
         {
           coverImage && (
             <figure>

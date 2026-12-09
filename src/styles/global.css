@@ -376,6 +376,37 @@ h6 {
   font-family: var(--font-heading), Georgia, serif;
 }
 
+/* Magazine-style posts (frontmatter `magazine: true`): drop cap on the
+   opening paragraph, small-caps first line, nicer line breaks */
+.prose.prose--magazine > :where(p, li) {
+  hyphens: auto;
+  text-wrap: pretty;
+}
+
+.prose.prose--magazine > p:first-of-type::first-line {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+}
+
+.prose.prose--magazine > p:first-of-type::first-letter {
+  color: var(--prose-hr-accent);
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 700;
+  initial-letter: 3;
+  -webkit-initial-letter: 3;
+  margin-right: 0.12em;
+}
+
+@supports not ((initial-letter: 3) or (-webkit-initial-letter: 3)) {
+  .prose.prose--magazine > p:first-of-type::first-letter {
+    float: left;
+    font-size: 4.1em;
+    line-height: 0.85;
+    margin-top: 0.06em;
+    padding-right: 0.08em;
+  }
+}
+
 /* Home page feed (articles and streams): serif text with paragraph spacing */
 .prose.prose--feed {
   font-family: var(--font-heading), Georgia, serif;
