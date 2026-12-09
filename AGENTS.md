@@ -36,6 +36,7 @@ title: "Post Title"
 # heroImageAlt: "..."
 # coverImage: ../../images/foo.webp   # local image (optimized by Astro)
 # magazine: true           # drop cap + small-caps opening line
+# bluesky: https://bsky.app/profile/…/post/…  # thread where the post was shared; shows a reply prompt
 # updatedDate: "..."       # only set when the post is actually revised
 ---
 ```
@@ -64,6 +65,7 @@ Put local images in `src/images/` as **WebP** and reference them with relative p
 - `src/pages/` routes; `src/layouts/` page shells (`BlogPost.astro`, `ProjectPage.astro`, …); `src/components/` Astro and Svelte components.
 - `src/components/BaseHead.astro` handles meta and Open Graph tags (always absolute image URLs, description fallback).
 - `src/components/ProseArticle.astro` wraps rendered Markdown (also adds code copy buttons and loads lite-youtube).
+- `src/components/Webmentions.astro` shows likes/reposts/replies from webmention.io (Bluesky responses arrive via Bridgy backfeed), fetched in the browser.
 - `src/components/RelativeDate.astro` shows "x days ago" in the browser with the absolute date on hover; use it for list dates.
 - `astro.config.mjs`: the Markdown pipeline uses `unified()` from `@astrojs/markdown-remark` (remark/rehype plugins live there; MDX inherits them). `astro-auto-import` must stay listed before `mdx()`.
 
