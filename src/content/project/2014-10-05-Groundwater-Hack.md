@@ -7,9 +7,10 @@ description: Underwater groundwater device that allows you to determine
   Useful for digging for wells in your backyard.
   Project from Science Hack Day 2014
 createdDate: "2014-10-05T00:00:00.000Z"
+status: inactive
 pubDate: "2014-10-05T00:00:00.000Z"
 project_link: https://github.com/groundwaterhack/groundwaterhack.github.io
-coverImage: ../../images/groundwater-goal.png
+coverImage: ../../images/groundwater-goal.webp
 imageAlt: Groundwater prototype
 # url: /projects/ng-pacman
 ---
@@ -31,19 +32,19 @@ The following is from the presentation given at Science Hack Day.
 
 ### Math!
 
-![Groundwater spacing](../../images/groundwater-spaced.png)
+![Groundwater spacing](../../images/groundwater-spaced.webp)
 
 Space electrodes evenly
 
-![Groundwater outer distance](../../images/groundwater-outer.png)
+![Groundwater outer distance](../../images/groundwater-outer.webp)
 
 Inject current in OUTER pair
 
-![Groundwater inner distance](../../images/groundwater-inner.png)
+![Groundwater inner distance](../../images/groundwater-inner.webp)
 
 Measure voltage across INNER pair
 
-![Groundwater depth](../../images/groundwater-depth.png)
+![Groundwater depth](../../images/groundwater-depth.webp)
 
 Depth:
 
@@ -51,7 +52,7 @@ Depth:
 z = a / 2
 ```
 
-![Groundwater resistivity](../../images/groundwater-resistivity.png)
+![Groundwater resistivity](../../images/groundwater-resistivity.webp)
 
 Resistivity:
 
@@ -62,13 +63,13 @@ Resistivity:
 ρ low = WATER!  
 ρ high = DRY!
 
-![Groundwater distance to depth](../../images/groundwater-distance.png)
+![Groundwater distance to depth](../../images/groundwater-distance.webp)
 
 As distance `a` increases, the depth of signal increases
 
 ## Recap
 
-![Groundwater prototype](../../images/groundwater-goal.png)
+![Groundwater prototype](../../images/groundwater-goal.webp)
 
 - Low-cost groundwater detection is necessary to measure groundwater usage on a wide scale!
 - The Arduino was chosen to use for data logging purposes

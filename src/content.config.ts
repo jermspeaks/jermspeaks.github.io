@@ -89,6 +89,8 @@ const project = defineCollection({
       imageAlt: z.string().optional(),
       title: z.string(),
       kind: z.string().default("project"),
+      // Projects that are no longer maintained or were one-offs.
+      status: z.enum(["active", "inactive"]).default("active"),
     }),
 });
 

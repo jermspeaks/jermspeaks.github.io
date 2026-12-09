@@ -1,6 +1,7 @@
 ---
-coverImage: ../../images/sloths-first-draft.jpg
+coverImage: ../../images/sloths-first-draft.webp
 createdDate: "2017-10-15T00:00:00.000Z"
+status: inactive
 description: A PSA developed as a project from Science Hack Day 2018
 imageAlt: Poster for the slouching sloth
 name: No Slouching Sloths
@@ -19,15 +20,15 @@ _Goal:_ Create a fun way to make people aware of phone use and chronic neck pain
 
 ### Ideation Phase
 
-![Idea Cloud for PSA](../../images/sloths-ideation.jpg)
+![Idea Cloud for PSA](../../images/sloths-ideation.webp)
 
 ### Storyboarding Phase
 
-![Storyboarding for PSA](../../images/sloths-storyboarding.jpg)
+![Storyboarding for PSA](../../images/sloths-storyboarding.webp)
 
 ### First Drafts
 
-![First draft for PSA](../../images/sloths-first-draft.jpg)
+![First draft for PSA](../../images/sloths-first-draft.webp)
 
 ## Credits
 

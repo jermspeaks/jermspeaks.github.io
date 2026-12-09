@@ -3,8 +3,9 @@ title: Holiday Card Charity Drive 2019
 permalink: /projects/holiday-charity-2019
 description: Donate to Global Giving for a holiday card
 createdDate: "2019-12-05T00:00:00.000Z"
+status: inactive
 pubDate: "2019-12-05T00:00:00.000Z"
-coverImage: "../../images/holiday-card-charity-drive.png"
+coverImage: "../../images/holiday-card-charity-drive.webp"
 imageAlt: Title card for my holiday card charity
 ---
 

@@ -6,8 +6,9 @@ description: Healthcare application to help geriatrics.
   Using Philips HealthSuite Digital Platform.
   Project from 2015 Philips Hackathon in SF.
 createdDate: "2015-03-07T00:00:00.000Z"
+status: inactive
 pubDate: "2015-03-07T00:00:00.000Z"
-coverImage: ../../images/philips-hackathon.png
+coverImage: ../../images/philips-hackathon.webp
 imageAlt: Philips Hackathon Dashboard
 url: /coral-reef-game
 ---
@@ -16,7 +17,7 @@ As part of the Philips HealthSuite Digital Platform Hackathon, I created a dashb
 The goal was to combine the patient dashboard with his physician and primary care taker.
 If you'd like to learn more, please check out the slides below.
 
-![Philips Hackathon Dashboard](../../images/philips-hackathon.png)
+![Philips Hackathon Dashboard](../../images/philips-hackathon.webp)
 
 ## Slides
 

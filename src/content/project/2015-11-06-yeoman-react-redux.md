@@ -3,8 +3,9 @@ title: Yeoman Generator for React and Redux
 permalink: /projects/yeoman-react-redux
 description: Code generator for React & Redux Projects
 createdDate: "2015-06-21T00:00:00.000Z"
+status: inactive
 pubDate: "2015-06-21T00:00:00.000Z"
-coverImage: "../../images/yo-react-redux.png"
+coverImage: "../../images/yo-react-redux.webp"
 imageAlt: "Screenshot of terminal with yeoman generator"
 ---
 

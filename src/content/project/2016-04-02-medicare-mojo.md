@@ -7,8 +7,9 @@ description:
   Project part of IBM Watson's 2016 Hackathon challenge.
 project_link: https://www.medicaremojo.com/
 createdDate: "2016-04-02T00:00:00.000Z"
+status: inactive
 pubDate: "2016-04-02T00:00:00.000Z"
-coverImage: ../../images/mm-ibm-hack.png
+coverImage: ../../images/mm-ibm-hack.webp
 imageAlt: "medicaremojo app screenshots"
 ---
 
@@ -16,7 +17,7 @@ I wrote a backend for an application that utilizes IBM Watson to pick out topics
 
 [Github Project Page](https://github.com/medicaremojo/ibmhack)
 
-![medicaremojo app screenshots](../../images/mm-ibm-hack.png)
+![medicaremojo app screenshots](../../images/mm-ibm-hack.webp)
 
 <iframe
   class="aspect-video w-full my-2"

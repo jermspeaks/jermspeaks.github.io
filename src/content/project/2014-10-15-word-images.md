@@ -4,8 +4,9 @@ permalink: /projects/word-images
 description: Given a word, display images of that word and related words.
   Part of my code challenge for Reverb.
 createdDate: "2014-10-15T00:00:00.000Z"
+status: inactive
 pubDate: "2014-10-15T00:00:00.000Z"
-coverImage: ../../images/word-image.png
+coverImage: ../../images/word-image.webp
 imageAlt: Word to image app screenshot
 ---
 
@@ -13,7 +14,7 @@ When you search for a word, it displays the images for that word and related wor
 
 [Github Project Page](https://github.com/jermspeaks/word-images)
 
-![Word to image app screenshot](../../images/word-image.png)
+![Word to image app screenshot](../../images/word-image.webp)
 
 ### Technologies:
 
