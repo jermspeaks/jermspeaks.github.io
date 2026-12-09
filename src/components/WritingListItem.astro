@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import FormattedDate from "./FormattedDate.astro";
+import RelativeDate from "./RelativeDate.astro";
 
 export interface Props {
   post: CollectionEntry<"writing">;
@@ -20,7 +20,7 @@ const { post } = Astro.props;
   <i>{post.data.description}</i>
 </p>
 <div class="grid grid-cols-8 gap-0 md:gap-4">
-  <FormattedDate
+  <RelativeDate
     class="col-span-8 md:col-span-3 lg:col-span-2 italic text-slate-600 dark:text-slate-300"
     date={post.data.pubDate}
   />

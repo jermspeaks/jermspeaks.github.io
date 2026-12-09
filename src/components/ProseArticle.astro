@@ -18,6 +18,47 @@ const useLg = !cn.includes("prose--base");
 >
   <slot />
 </article>
+<script>
+  // Add a copy-to-clipboard button to each highlighted code block.
+  function addCopyButtons() {
+    document
+      .querySelectorAll<HTMLPreElement>(".prose pre.astro-code")
+      .forEach((pre) => {
+        if (pre.parentElement?.classList.contains("code-block")) return;
+        const wrapper = document.createElement("div");
+        wrapper.className = "code-block";
+        pre.replaceWith(wrapper);
+        wrapper.appendChild(pre);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "copy-code-button";
+        button.textContent = "Copy";
+        button.setAttribute("aria-label", "Copy code to clipboard");
+        button.addEventListener("click", async () => {
+          const code = pre.querySelector("code")?.innerText ?? pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = "Copied!";
+          } catch {
+            button.textContent = "Failed";
+          }
+          setTimeout(() => (button.textContent = "Copy"), 2000);
+        });
+        wrapper.appendChild(button);
+      });
+  }
+
+  // Load the lite-youtube web component only on pages that embed a video.
+  function loadLiteYoutube() {
+    if (document.querySelector("lite-youtube")) {
+      import("@justinribeiro/lite-youtube");
+    }
+  }
+
+  addCopyButtons();
+  loadLiteYoutube();
+</script>
 <style lang="css" is:global>
   h2:hover .heading-link,
   h3:hover .heading-link,
@@ -34,5 +75,40 @@ const useLg = !cn.includes("prose--base");
 
   .external-link {
     @apply inline-block align-super;
+  }
+
+  .code-block {
+    position: relative;
+  }
+  .copy-code-button {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    background: rgb(51 65 85);
+    color: rgb(241 245 249);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    opacity: 0;
+    transition: opacity 150ms;
+    cursor: pointer;
+  }
+  .copy-code-button:hover {
+    background: rgb(71 85 105);
+  }
+  .code-block:hover .copy-code-button,
+  .copy-code-button:focus-visible {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .copy-code-button {
+      opacity: 1;
+    }
+  }
+
+  lite-youtube {
+    display: block;
+    max-width: 100%;
   }
 </style>

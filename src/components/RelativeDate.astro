@@ -1,0 +1,49 @@
+---
+// Renders an absolute date at build time, then swaps in "2 days ago" style
+// text in the browser so it never goes stale on a static site. The absolute
+// date stays available as a tooltip.
+import FormattedDate from "./FormattedDate.astro";
+
+export interface Props {
+  date: Date;
+  class?: string;
+  options?: Intl.DateTimeFormatOptions;
+}
+
+const { date, class: className, options } = Astro.props;
+---
+
+<FormattedDate
+  date={date}
+  class={[className, "relative-date"].filter(Boolean).join(" ")}
+  options={options}
+/>
+
+<script>
+  const units: [Intl.RelativeTimeFormatUnit, number][] = [
+    ["year", 365 * 24 * 60 * 60],
+    ["month", 30 * 24 * 60 * 60],
+    ["week", 7 * 24 * 60 * 60],
+    ["day", 24 * 60 * 60],
+    ["hour", 60 * 60],
+    ["minute", 60],
+  ];
+  const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+
+  function timeAgo(date: Date): string {
+    const seconds = (date.getTime() - Date.now()) / 1000;
+    for (const [unit, size] of units) {
+      if (Math.abs(seconds) >= size) {
+        return rtf.format(Math.round(seconds / size), unit);
+      }
+    }
+    return "just now";
+  }
+
+  document.querySelectorAll<HTMLTimeElement>("time.relative-date").forEach((el) => {
+    const date = new Date(el.dateTime);
+    if (Number.isNaN(date.getTime())) return;
+    el.title = el.textContent?.trim() ?? "";
+    el.textContent = timeAgo(date);
+  });
+</script>
