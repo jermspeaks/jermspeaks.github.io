@@ -1,0 +1,82 @@
+---
+description: "A year of building small, personal software with AI agents: what makes bespoke apps sticky, and why most of them fail."
+draft: false
+pubDate: "2026-12-09T19:05:43.000Z"
+tags: ["ai", "bespoke-software", "programming"]
+title: "Bespoke Applications"
+---
+
+import LinkPreview from "../../components/LinkPreview.astro";
+
+I've spent a good chunk of this year building bespoke applications, or personal software that solves a specific problem for yourself.
+As anyone using AI over the past year knows, building applications has gotten so much easier. 
+When I was making experiments in AI programming like [the markdown preview](/project/2025-02-12-markdown-preview/), the [JSON editor](/project/2023-03-17-conversions/), and [the guitar fingering tool](/project/2024-03-03-guitar-fingerings/), I was thinking far too small.
+
+Then I tried actual applications. Full stack, end-to-end, mostly deployed to Cloudflare. The public ones include [Interesting Finds](https://interests.05152024.xyz/), [Catalogged](https://catalog.05152024.xyz/), and a platform for me to make games using the story of Jesus — [Jesus RPG](https://jesus-rpg.jermspeaks.workers.dev/).
+
+I've noticed a considerable difference from 2 years ago, when I wanted to experiment with all of this. I think we all know how much better these models and agent harnesses have gotten. What surprised me is that I no longer have to compromise on engineering principles like making sure there's testing (a point of verification), linting, code style, etc. 
+
+In all of this, I realized what makes bespoke apps sticky. 
+In principle, I keep it to:
+
+- a few at a time
+- easy to introduce to my workflow
+- agent-first (or at least an entry point for agents to make changes)
+
+It's allowed me to think differently about what Ink & Switch has been championing: [malleable software](https://www.inkandswitch.com/malleable-software/). And I've been thinking about [speculative design](https://maggieappleton.com/fortune-telling) quite a lot. Bespoke applications, while trying to solve something, are also a playground for how we could design something. And maybe that's why I have at least 10 failed experiments of bespoke applications to 1 actual useful one.
+
+<LinkPreview
+  url="https://www.inkandswitch.com/malleable-software/"
+  title="Malleable Software"
+  description="Designing software environments where people can customize tools in the moment to meet their unique needs."
+  image="https://www.inkandswitch.com/newsletter/dispatch-015/inkstravaganza.webp"
+  size="md"
+/>
+
+Breaking this formula down, one of the first sticky apps for me is Slowtube. 
+
+![Slowtube's Up Next view, listing the TV episodes airing today and tomorrow](../../images/slow-tube.webp)
+
+It runs locally and shows me whether the TV shows I track have new episodes. We're running a self-hosted Jellyfin instance, and this tells me what to record from local broadcasting and cable. A very specific problem (what's on TV today?) and a very specific solution. It took a few hours of tinkering until I got it right.
+
+And this was after I failed a few times. I had tried to make applications like this years ago. A few months ago, when I made this project, I knew it was time to just stop thinking about the code and worry more about the schema and architecture. Now I have a lightweight application that can be run on my local machine (later in the cloud or a desktop application). 
+
+Then, in October, [Photocraft](https://getartcraft.com/apps/photocraft) was released, and I got heavily inspired by what others were doing with their apps. Seeing how far this app rose, from AI slop to an AI-engineered application, showed me that not only can you build high-quality applications, you can make them better and less CPU-intensive, and remove the bloatware you don't need. You no longer have to compromise. That inspired the next few weeks of reverse engineering everything and developing high-quality apps. AI was now good enough at writing Rust, which allowed me to create a cataloging app. 
+
+<LinkPreview
+  url="https://getartcraft.com/apps/photocraft"
+  title="PhotoCraft: The image editor you already know how to use."
+  description="The open-source image editor you already know how to use."
+  image="https://getartcraft.com/images/apps/photocraft/og.jpg"
+  size="md"
+/>
+
+That became Catalogged. It was important for me to have scrobbling for movies and TV shows, as well as a lightweight way to add video games I've played. It helps me see them all and add little tiny reviews, and since it's also its own app on mobile, I can make edits from any device. It became sticky when I got the pieces working and could make edits from my phone. 
+
+In an example I won't be sharing, I took some Spanish textbooks of mine and made an application that works like part-Anki, part lecture slides, and part Duolingo that helps me practice my Spanish and learn more grammar rules. I want to become competent in spoken Spanish, so I can easily make this app a platform I return to. I was inspired by Hanly in learning my Chinese characters (and realized memorizing character breakdowns is part of it). And since that was sticky for 2 months, I knew there was something magic that could make bespoke applications just as sticky.
+
+I started thinking about next iterations. But those go in docs about what to do next. What has catapulted me to do more is [Herdr](https://herdr.dev/). Multi-agent orchestration is the next step with a handful of bespoke applications. At least the ones that matter. I have different threads for each bespoke application so I can have multiple agents working on each of them one at a time. It's the promise of tmux with agents that I think I've wanted for a long time, and it works with my flow of work rather than being an inhibitor. 
+
+<LinkPreview
+  url="https://herdr.dev/"
+  title="Herdr: no two look alike"
+  description="Herdr is a native app for running coding agents. Your agent can change any part of it, from the sidebar to whole new panels. Close it and your agents keep working."
+  image="https://herdr.dev/assets/og-herdr.png"
+  size="md"
+/>
+
+Failing (and ultimately abandoning) bespoke apps is part of the process. You learn how to do something better, or something that actually solves the problem, and then you continue to put that back into the successful projects. I had a failed app that tried to tie all bespoke applications together (like the ArtCraft launcher). But ultimately, none of these applications are unified, so it didn't make sense to centralize. Maybe this is good to have later, but for now, it's not necessary. 
+
+But then there's the [software brain problem](https://www.theverge.com/podcast/917029/software-brain-ai-backlash-databases-automation), where you start seeing everything as a software problem to solve. It ain't true — software can't solve everything. Bespoke applications can fall prey to this too. It's easy to say, "well, those are just rows in a SQL database" or any data structure can model reality. We know that's just not true, and the real world is so much messier. That's why you scope these bespoke applications as small as possible; otherwise, you get these grandiose ideas of "software eating the world". 
+
+<LinkPreview
+  url="https://www.theverge.com/podcast/917029/software-brain-ai-backlash-databases-automation"
+  title="Beware Software Brain"
+  description="Software brain is changing the world, but most people still aren't buying."
+  image="https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/VRG_DCD_Software_Brain.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+  size="md"
+/>
+
+I'm not sure what all of this will amount to, but I know for now these little bespoke applications help me in everyday life because they solve the actual problem. And for all other problems, there might be solutions. And they might not involve software. But we can try, test, and validate. Or abandon them if they don't work. It's important to know the difference.
+
+> AI Usage: AI helped me in editing to see if there are any grammatical mistakes. And it read the article to see if there are improvements to be made. And it helped me with semantic markups for MDX. Otherwise, the writing is mine.
