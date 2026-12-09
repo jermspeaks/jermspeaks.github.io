@@ -3,6 +3,7 @@ import { getCollection, getEntry, render } from "astro:content";
 import BlogPost from "../../layouts/BlogPost.astro";
 import type { CollectionEntry } from "astro:content";
 import { generateWritingPieceSchema } from '../../utils/schemas';
+import { excerpt } from '../../utils/excerpt';
 
 type Props = CollectionEntry<"writing">;
 
@@ -23,7 +24,12 @@ const { remarkPluginFrontmatter } = (await render(blogPost)) ?? {};
 const { minutesRead } = remarkPluginFrontmatter ?? {};
 ---
 
-<BlogPost {...post.data} minutesRead={minutesRead} schema={schema}>
+<BlogPost
+  {...post.data}
+  description={post.data.description || excerpt(post.body)}
+  minutesRead={minutesRead}
+  schema={schema}
+>
   <h1>{post.data.title}</h1>
   <Content />
 </BlogPost>
