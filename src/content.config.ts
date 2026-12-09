@@ -15,6 +15,8 @@ const writing = defineCollection({
       coverImage: image().optional(),
       heroImage: z.string().optional(),
       heroImageAlt: z.string().default("Cover image for blog post"),
+      // Magazine-style typography: drop cap and small-caps opening line
+      magazine: z.boolean().default(false),
       minutesRead: z.string().optional(),
       pubDate: z
         .string()

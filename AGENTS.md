@@ -35,6 +35,7 @@ title: "Post Title"
 # heroImage: https://...   # remote image URL
 # heroImageAlt: "..."
 # coverImage: ../../images/foo.webp   # local image (optimized by Astro)
+# magazine: true           # drop cap + small-caps opening line
 # updatedDate: "..."       # only set when the post is actually revised
 ---
 ```

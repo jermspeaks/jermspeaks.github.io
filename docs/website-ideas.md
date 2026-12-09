@@ -22,7 +22,6 @@ Parked ideas for craftbyzen.com, roughly prioritized. Move items up or down as i
   - Sidenotes / popups, like [Gwern](https://gwern.net/rubiks-cube-claude#fnref1)
   - Inline notes that expand underneath when clicked
   - Overview of the options: [Footnotes, Endnotes, Sidenotes and Popup Notes](https://www.publisha.org/pages/footnotes/)
-- **Magazine-style prose for select posts.** Serif body, stylized drop cap (CSS `initial-letter`), New Yorker feel. Jen Simmons' talks are good inspiration. (CSS Regions never shipped in browsers, so stick to grid/`initial-letter`.)
 - **Related posts.** Show "related posts" at the end of a post, based on shared tags.
 
 ### Navigation & discovery
