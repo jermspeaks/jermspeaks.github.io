@@ -55,7 +55,8 @@ const config = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: [...fontFamily.sans],
+        sans: ['"Brother 1816"', "Verdana", ...fontFamily.sans],
+        heading: ["var(--font-heading)", "Georgia", "serif"],
       },
     },
   },

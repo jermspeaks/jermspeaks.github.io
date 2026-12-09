@@ -5,13 +5,11 @@ type Props = HTMLAttributes<"article">;
 
 const { class: className } = Astro.props;
 const cn = typeof className === "string" ? className : "";
-const useLg = !cn.includes("prose--base");
 ---
 
 <article
   class:list={[
     "prose",
-    { "prose--lg": useLg },
     { "max-w-xl md:max-w-2xl mx-auto": !cn.includes("mx-0") },
     className,
   ]}

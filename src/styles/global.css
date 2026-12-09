@@ -232,6 +232,16 @@ body {
   word-wrap: break-word;
 }
 
+/* Titles and headings use the serif; body copy stays sans-serif. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), Georgia, serif;
+}
+
 /* --------------------------------------------------------------------------
    Article / markdown content (replaces @tailwindcss/typography)
    -------------------------------------------------------------------------- */
@@ -655,22 +665,6 @@ body {
 @media (prefers-color-scheme: dark) {
   .prose :where(th, td) {
     border-color: rgb(51 65 85);
-  }
-}
-
-@media (min-width: 1024px) {
-  .prose.prose--lg {
-    font-size: 1.125rem;
-  }
-
-  .prose.prose--xl {
-    font-size: 1.25rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .prose.prose--base {
-    font-size: 1rem;
   }
 }
 

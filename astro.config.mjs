@@ -1,4 +1,4 @@
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import AutoImport from "astro-auto-import";
 import mdx from "@astrojs/mdx";
@@ -20,6 +20,18 @@ import remarkReadingTime from "./plugins/remark-reading-time";
 // https://astro.build/config
 export default defineConfig({
   site: "https://craftbyzen.com",
+  // Serif for titles and headings; body text stays in Brother 1816 (sans-serif).
+  fonts: [
+    {
+      name: "Newsreader",
+      cssVariable: "--font-heading",
+      provider: fontProviders.fontsource(),
+      weights: ["400 700"],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["Georgia", "serif"],
+    },
+  ],
   markdown: {
     processor: unified({
       rehypePlugins: [
