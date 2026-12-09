@@ -7,6 +7,7 @@ import Footer from "../components/Footer.astro";
 import FormattedDateTime from "../components/FormattedDateTime.astro";
 import Header from "../components/Header.astro";
 import ProseArticle from "../components/ProseArticle.astro";
+import Webmentions from "../components/Webmentions.astro";
 import type { CollectionEntry } from "astro:content";
 import placeholderHero from "../images/placeholder-hero.png";
 
@@ -19,10 +20,12 @@ const series = (await getCollection("series")).sort(
 
 const {
   author,
+  bluesky,
   coverImage,
   description,
   heroImage,
   heroImageAlt,
+  magazine,
   minutesRead,
   pubDate,
   tags,
@@ -67,7 +70,7 @@ const newsletterSeriesTitle = newsletterSeriesData?.title ?? "";
   <BaseBody>
     <Header />
     <main>
-      <ProseArticle class="prose--serif">
+      <ProseArticle class={magazine ? "prose--serif prose--magazine" : "prose--serif"}>
         {
           coverImage && (
             <figure>
@@ -147,6 +150,7 @@ const newsletterSeriesTitle = newsletterSeriesData?.title ?? "";
             )
           }
         </div>
+        <Webmentions url={new URL(Astro.url.pathname, Astro.site).href} bluesky={bluesky} />
         {
           isNewsletter && (
             <>
