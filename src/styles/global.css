@@ -371,10 +371,9 @@ h6 {
   margin-bottom: 0;
 }
 
-/* Home page feed (articles and streams): smaller serif text with paragraph spacing */
+/* Home page feed (articles and streams): serif text with paragraph spacing */
 .prose.prose--feed {
   font-family: var(--font-heading), Georgia, serif;
-  font-size: 0.875rem;
 }
 
 .prose.prose--feed :where(p) {
