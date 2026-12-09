@@ -1,135 +1,84 @@
-
 # Website Ideas
 
-This whole note is essentially #ideas/parked. Meaning they are ideas waiting to be explored more.
+Parked ideas for craftbyzen.com, roughly prioritized. Move items up or down as interest changes; delete them when shipped.
 
-### Website Feature Ideas
+**Priority key:** P1 = quick win (an evening or less) · P2 = worthwhile feature (a weekend-ish) · P3 = larger project or needs more thinking.
 
-- Make the quotes look like that 90s image (unknown ref)
-- [landakram/remark-wiki-link: Parse and render wiki links.](https://github.com/landakram/remark-wiki-link)
-- Prose that's more journalistic feeling, like a New Yorker Magazine, with the first letter more stylized. In Serif font. Think CSS Regions? Jen Simmon's talks are a good source of inspiration
-    - CSS regions. Make the writing for that post more stylistic
-- More playful hover on links. Animations would be lovely to add. Depends what I think might be great
-- Create a guide to Astro.js and building up a blog
-    - An Astro series on how to build a website like mine, since there are a lot of PRs, failed attempts, and starting new
-- Add a podcast mixtape to the website.
-- We can have multiple newsletters, one should be on personal essays for from people who keep that the same tone in energy. I can have another one that's more of a tech type opinionated newsletter, and that's when I can grow for the tech audience.
-- Add a support page for supporting my work?
-- Add a short feed to my blog. Like Twitter, but a feed of just my "tweets", and with better syntax highlighting. Should be a feed of other people's things, not mine.
-- Minified JS and CSS and HTML classes from Tailwind
-- Lastly, better annotations for bidirectional likes between the text to footnote and the footnotes to text
-- Command K to go to any section heading. And to navigate to other pages of the website, using fuzzy search.
-- I need a place for slides. To build it within the website, so I can use them for talks
-- Testimonials! I would love it if we could add more people to the website and have a little collection of people I follow and have something to say about me
-- Behind the scenes cost breakdown on how much does it cost to run [this website](https://buttondown.email/stack)
-- Sharing the tech stack that made micro-projects possible (like logos with React, or Svelte)
-    - "Behind the code"
-- Tag counts? Like putting next to each tag how many posts there are with that tag
-- An [audio biography](https://www.debrafrasier.com/about-debra/) . See [Audio HTML element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio)
--  For the current tag, we should have a post count
-- Cooking site - curation
-- Potentially use the `placeholder-hero.png` for any blog posts without images
-- Update the tagging system by adding related articles via tags
-    - Some of those tags can be used also for curation. Maybe a list of "Weekly Notes"?
-- Tldraw on my website. Can you load your own files? I guess it's JSON underneath, so templates should be easy
-    - [Installation • tldraw SDK](https://tldraw.dev/installation) - It's easy, but it also requires React
-- I really want to add footnotes at some point. There are a bunch of ways people are doing it
-    - [This site goes up to Eleventy. — Ethan Marcotte](https://ethanmarcotte.com/wrote/eleventy/#fnref3) - put them at the end
-    - Other notes would be called "end notes, side notes, and pop-up notes"
-    - [On the Impossibility of Superintelligent Rubik’s Cube Solvers [Claude-3.5-sonnet], by Claude-3 · Gwern.net](https://gwern.net/rubiks-cube-claude#fnref1). - Gwern has both using a pop-up and a footnote / endnote
-    - [Footnotes, Endnotes, Sidenotes and Popup Notes](https://www.publisha.org/pages/footnotes/)
-- Using IMDB images,  Get posters from `https://images.metahub.space/poster/small/{{imdb ID}}/img` and use them for the media logs
-- We are missing backlinks. How could we get them on the website?
-    - Example: [Why You Own an iPad and Still Can't Draw](https://maggieappleton.com/still-cant-draw) (see bottom of the page)
-- I've been thinking about the movies way wrong. What I need to have is the watched list based off of Obsidian and the sources in that. That way I have another source of truth that can auto-generate some articles. Get to parity first, then start pushing as part of a build step
-- ![[Pasted image 20251006133356.png]]
-    - Using [Note to Self by Gina Trapani](https://notetoself.studio/), I love this aspect of using the `og` properties to add the description, title, the website hostname, to a card. Maybe a media card?
-        - I would love to make this happen better.
-        - Preferred book links, movie links, podcast links, etc.
-- I really like [Kotte's](https://kottke.org/) blogroll as a widget
-    - ![[Pasted image 20251006134050.png]]
-    - This makes me feel happy.
+## P1 — Quick wins
 
-- [x]  ![[Pasted image 20251006133356.png]]
-    - [x] Using [Note to Self by Gina Trapani](https://notetoself.studio/), I love this aspect of using the `og` properties to add the description, title, the website hostname, to a card. Maybe a media card?
-        - [x] I would love to make this happen better.
-        - Other features could include preferred book links, movie links, podcast links, etc.
-- I really like [Kotte's](https://kottke.org/) blogroll as a widget
-    - ![[Pasted image 20251006134050.png]]
-    - This makes me feel happy.
-- Having an audio player for podcasts to play my favorite podcasts would be great
-- A calendar for the media catalogue would be nice. -- Moved to [[Slowtube]]
-- Creating a catalogue
-    - We really need to include a way to do CRUD operations like add a rating then save it in the markdown. Sounds easy in theory, we will see in practice.
-- Implementing webmentions
-- The "inline footnote" (shows up underneath if clicked on instead of on the bottom)
+- **Copy-to-clipboard button on code blocks.**
+- **Placeholder hero image.** Use `src/images/placeholder-hero.png` (already in the repo, currently unused) for posts without a `heroImage`, including in OG/social previews.
+- **Relative dates on Writing.** Show "2 days ago" style dates in the writing list (keep the absolute date on hover/`<time>`).
+- **Lighter YouTube embeds.** Swap heavy iframes for a facade: [@astro-community/astro-embed-youtube](https://www.npmjs.com/package/@astro-community/astro-embed-youtube) (wraps [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed)).
+- **More playful link hovers.** Small animations on link hover/focus (respect `prefers-reduced-motion`).
+- **Check OG/social cards.** Run key pages through [opengraph.xyz](https://www.opengraph.xyz/) and fix anything missing.
 
-#### Craft By Zen update
+## P2 — Worthwhile features
 
-Main page: all posts
-Top nav: original works (let's just lump in projects), ideas (idea garden, AI playground, etc), consumption, me
+### Reading experience
 
-Original works: things I'm proud of publishing. And includes fully baked projects (anything that I'd consider past v1.0 or out of beta). Good opinion pieces
+- **Better footnotes.** Markdown footnotes work today but aren't used yet. Pick a style and make the links go both ways (text ↔ note) clearly:
+  - Endnotes, like [Ethan Marcotte](https://ethanmarcotte.com/wrote/eleventy/#fnref3)
+  - Sidenotes / popups, like [Gwern](https://gwern.net/rubiks-cube-claude#fnref1)
+  - Inline notes that expand underneath when clicked
+  - Overview of the options: [Footnotes, Endnotes, Sidenotes and Popup Notes](https://www.publisha.org/pages/footnotes/)
+- **Magazine-style prose for select posts.** Serif body, stylized drop cap (CSS `initial-letter`), New Yorker feel. Jen Simmons' talks are good inspiration. (CSS Regions never shipped in browsers, so stick to grid/`initial-letter`.)
+- **Related posts.** Show "related posts" at the end of a post, based on shared tags.
 
-Ideas: the stream (maybe), digital garden and wiki, classifieds, newsletter, writing markets, rants, other short posts (like for blue sky)
+### Navigation & discovery
 
-Consumption: media, inspiration lists, anti-lists (like anti-books or books I wanna read), reviews, wish lists, recently bought, helpful tools (and dogfood my own tools), reading lists, later to be consumed. Memorable episodes of podcasts
+- **Expand ⌘ search into a command palette.** Search already opens with ⌘/. Extend it to jump to headings on the current page and to site pages, with fuzzy matching.
+- **Backlinks + wiki links.** Show "links to this page" at the bottom of a post (like [Maggie Appleton](https://maggieappleton.com/still-cant-draw)), and support `[[wiki links]]` in content via [remark-wiki-link](https://github.com/landakram/remark-wiki-link). Pairs well with writing in Obsidian.
+- **Webmentions.** Show replies/likes from elsewhere on the web; natural follow-up to backlinks.
+- **Blogroll widget**, like [Kottke's](https://kottke.org/).
 
-Me: appearance, bio, resume, hire me (or why hire me), donations 
+### About / Me
 
-### Website Post Ideas
+- **Colophon: behind the code & costs.** Extend `/about/colophon` with the tech stack behind micro-projects and a cost breakdown of running the site (like [Buttondown's](https://buttondown.email/stack)).
+- **Press page: add interim talks** that were planned but not given.
+- **Support page** for people who want to support the work.
+- **Testimonials** from people I know and follow.
+- **Audio bio**, like [Debra Frasier's](https://www.debrafrasier.com/about-debra/), using the `<audio>` element.
 
-- I want to  create more guides, like a guide to cognitive distortions, or a guide to laws of UX, etc.
-    - Thematic organization - books are grouped based on themes or topics that resonate with the collector 
-        - How I could create multiple entries of libraries, and not a single library? I like the idea of "Notes that excite", or "Notes that think about traveling".
-- Showing the in-progress work of building the blog, or a visualization. [Inspiration](https://www.visualcinnamon.com/2023/04/personal-map-norway-with-javascript/)
-- Notes with answers to my own technical questions. Maybe those are links to excerpts. I want highlighted areas, like Wikipedia started doing to answer questions from Google (e.g "Jesse Plemons early career" will output a high liter section to Wikipedia)
-- Drawn examples for Eisenhower matrix. Show what it's for the. Show how it's used 
-    - Same with Anki. Get a deck running
-- Ai has helped in
-- Language learning for vocabulary building
-- Premortems and postmortems
-    - Related to the incident response and post mortem process when I listened to a podcast about it back in [dec 2021](https://changelog.com/podcast/478)
-- Inspirations - RSS Feeds worth adding to your feed aggregator
-- Create an area on the website for templates. This might be part of the playground as it's my own creation of templates. This should maybe be in conjunction with the text expander stuff, and maybe this is where the guides come in for setting it all up.
-    - Maybe it might be a good blog post too, to get a curation of guides in the curation pages.
-- Rating Systems: [Illustrated adventures of Little Man, The Chronicle's toughest critic](https://projects.sfchronicle.com/2020/visuals/littleman/)
-    - [Erika's Catalogue](https://erika.florist/catalogue/)
+### Media / curation
 
-### Website Feature Enhancements
+- **Movie posters in media logs.** Pull posters from `https://images.metahub.space/poster/small/{imdbId}/img`.
+- **Preferred links per media type** for the link cards (favorite source for books, movies, podcasts, etc.).
+- **Podcast player / mixtape.** A page of favorite podcast episodes with an inline audio player.
 
-For exploration, to change the website for users better, or for better developer experience.
+## P3 — Larger projects
 
-- Add interim talks that I was going to give on the press page
-- Add slides for recaps for things like Strangeloop, other conferences, stuff that can cross from Clear Labs
-- Adding tags to each post? At least a public one? Adding related posts?
-- Copy code icon -> Copy to clipboard
-- Image captions should be done better. We should use alt text as the image captions and use remark or rehype to add them in. We'll have to make modifications to the tailwind classes
-- For "Writing", change the dates to "Time Since" (e.g. 2 days ago)
-- Add [Image Plugin](https://docs.astro.build/en/guides/integrations-guide/image/) for image optimizations
-- Blog post needs a markdown frontmatter generator
-- Have shared components using Svelte (and building out my own web-components)
-- Build out Netlify server with a database
-  - [Like Supabase or Redis](https://www.netlify.com/integrations/database-and-backend/)
-- Also [Register fonts in Tailwind](https://docs.astro.build/en/guides/fonts/#register-fonts-in-tailwind). [Docs](https://docs.astro.build/en/guides/fonts/#register-fonts-in-tailwind)
-- Change Astro's [import aliases](https://docs.astro.build/en/guides/aliases/)
-- Configure Tailwind Variants
-  - Two approaches: [Natively](https://v2.tailwindcss.com/docs/configuring-variants) and as an [API](https://www.tailwind-variants.org/)
-- Check for Mermaid support - [portfolio/mermaid.ts at b312b44e08558bc72b5c8cb15f2ee32c3349d277 · JuanM04/portfolio · GitHub](https://github.com/JuanM04/portfolio/blob/b312b44e08558bc72b5c8cb15f2ee32c3349d277/src/plugins/mermaid.ts)
-- [@astro-community/astro-embed-youtube - npm](https://www.npmjs.com/package/@astro-community/astro-embed-youtube)
-- [paulirish/lite-youtube-embed: A faster youtube embed.](https://github.com/paulirish/lite-youtube-embed)
-- SEO - [OpenGraph - Preview Social Media Share and Generate Metatags - OpenGraph](https://www.opengraph.xyz/)
-- [Fluid Typography](https://github.com/davidhellmann/tailwindcss-fluid-type)
-- [Components | MDX](https://mdxjs.com/table-of-components/) - there's something to this, and maybe take away some of my rehype plugins?
-- [sveltia/sveltia-cms: Netlify/Decap CMS successor. Fast, lightweight, Git-based headless CMS. Modern UX, first-class i18n support, mobile support + 100s of improvements. Framework-agnostic, open source & free.](https://github.com/sveltia/sveltia-cms)
-- Setup a lightweight supabase instance for fetching the media collection. We should be able to add all of the media (as json or something else), put CRUD actions, add images through url and have them download them, cache, and placed in a CDN. The astro deployment in netlify should be able to cache it in `.astro` so it only has to fetch once in awhile with little egress performance.
-    - In a related project of logging what we have, this is useful for doing for my dvd collection, all of the holiday items, etc. Then we have a home app for all of the things (+ adding QR codes on top of it)
+- **Restructure the site navigation.** Proposed:
+  - **Home:** all posts
+  - **Original works:** things I'm proud of publishing, including projects past v1.0, and strong opinion pieces
+  - **Ideas:** stream, digital garden / wiki, classifieds, newsletter, rants, short posts
+  - **Consumption:** media, inspiration, anti-library, reviews, wish lists, recently bought, tools I use, reading lists, memorable podcast episodes
+  - **Me:** appearance, bio, resume, hire me, support
+- **Slides on the site.** Build talk slides inside the website (e.g. conference recaps like Strange Loop), so they live alongside the writing.
+- **Watched list sourced from Obsidian.** Make Obsidian the source of truth for movies watched and generate pages from it at build time. Reach parity with what's on the site first, then switch over.
+- **Media catalogue with editing.** Add/rate items and save them back to Markdown. Options: a Git-based CMS like [Sveltia CMS](https://github.com/sveltia/sveltia-cms), or a small database (e.g. Supabase) with images cached to a CDN. Could later grow into a home inventory (DVDs, holiday items, QR codes).
+- **Templates area.** A section for my own templates (text expander snippets, etc.) with setup guides; possibly part of the playground.
+- **Multiple newsletters.** One for personal essays, one for opinionated tech writing.
+- **tldraw drawings.** Embed tldraw files on the site ([docs](https://tldraw.dev/installation)). Needs React, so weigh the cost.
+- **Developer nice-to-haves:** Mermaid diagrams in Markdown ([example plugin](https://github.com/JuanM04/portfolio/blob/b312b44e08558bc72b5c8cb15f2ee32c3349d277/src/plugins/mermaid.ts)); fluid typography with `clamp()`; Astro's Fonts API instead of hand-written `@font-face`.
 
-### Related Pages
+## Post ideas
 
-- [[Craft By Zen Curations]]
-- [[Craft By Zen Inspirations]]
-- [[Current Writing Drafts]]
-- [[Idea Generation]]
-- [[Craft By Zen Task Archive]]
-- [[Blog Roll]]
+- **Building this site with Astro.** A series on how the site was built, including the failed attempts and restarts.
+- **Guides series.** E.g. cognitive distortions, laws of UX, and themed collections ("notes that excite", "notes about traveling").
+- **Visualizing the blog's history.** Inspired by [Visual Cinnamon's Norway map](https://www.visualcinnamon.com/2023/04/personal-map-norway-with-javascript/).
+- **Answers to my own technical questions,** with highlighted excerpts pointing to the exact answer.
+- **Eisenhower matrix, illustrated.** Drawn examples of what it's for and how to use it; same for Anki, with a shared deck.
+- **Language learning for vocabulary building.**
+- **Premortems and postmortems.** Tie in incident response ([Changelog #478](https://changelog.com/podcast/478)).
+- **RSS feeds worth following.**
+- **Rating systems.** Inspired by [the SF Chronicle's Little Man](https://projects.sfchronicle.com/2020/visuals/littleman/) and [Erika's Catalogue](https://erika.florist/catalogue/).
+- **Cooking curation.**
+
+## Already done / dropped
+
+Removed from the list because the site already has them or they no longer apply:
+
+- Tag pages with post counts, tags on posts, image captions from alt text (`rehype-figure`), import aliases (`$lib`, `$components`), `tailwind-variants`, a frontmatter generator (`npm run create:writing`), link-preview cards (`LinkPreview`), minified output (Astro does it by default), Svelte components, and the Astro image integration (built into Astro now).
+- A Netlify server/database: the site is now static with no adapter, so this is folded into the media catalogue item.
+- Unclear or unfinished notes: "90s quote style (unknown ref)", "AI has helped in…", the self-contradictory "short feed" (the stream covers this), the MDX table of components, and the media calendar (moved to Slowtube).
