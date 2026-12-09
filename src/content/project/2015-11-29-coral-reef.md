@@ -5,9 +5,10 @@ name: Coral Reef Game
 description: Board game to teach children about coral reefs.
   Project from Science Hack Day 2015
 createdDate: "2015-11-29T00:00:00.000Z"
+status: inactive
 pubDate: "2015-11-29T00:00:00.000Z"
 url: /coral-reef-game
-coverImage: ../../images/lego-coral.png
+coverImage: ../../images/lego-coral.webp
 imageAlt: "Lego coral reef"
 ---
 

@@ -1,80 +1,81 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import FormattedDate from "./FormattedDate.astro";
 import { Image } from "astro:assets";
+import FormattedDate from "./FormattedDate.astro";
+import placeholderHero from "../images/placeholder-hero.png";
 
 export interface Props {
   project: CollectionEntry<"project">;
 }
 
 const { project } = Astro.props;
+const { coverImage, createdDate, description, image, imageAlt, status, title, updatedDate } =
+  project.data;
+const isInactive = status === "inactive";
+const alt = imageAlt ?? "";
+const imageClass = "aspect-video w-full object-cover";
+const sizes = "(min-width: 1024px) 22rem, (min-width: 768px) 50vw, 100vw";
 ---
 
-<li class="grid grid-cols-12 gap-4 rounded-lg px-6 py-8">
-  {
-    project.data.coverImage && (
-      <div class="col-span-12 md:col-span-6 lg:col-span-4 h-max-[300px] grid items-center overflow-hidden">
-        <Image src={project.data.coverImage} alt={project.data.imageAlt} />
-      </div>
-    )
-  }
-  {
-    project.data.image && (
-      <div class="col-span-12 md:col-span-6 lg:col-span-4 h-max-[300px] grid items-center overflow-hidden">
-        <img
-          class="w-full"
-          src={project.data.image}
-          alt={project.data.imageAlt}
-        />
-      </div>
-    )
-  }
-  <div class="col-span-12 md:col-span-6 lg:col-span-8">
-    <div class="font-bold text-xl mb-2 dark:text-gray-200">
-      <a
-        class="hover:underline hover:text-purple-500 visited:text-amber-600 dark:visited:text-purple-300"
-        href={`/project/${project.id}/`}
-      >
-        {project.data.title}
-      </a>
-    </div>
-    <p class="text-slate-800 dark:text-slate-300">
-      <i>{project.data.description}</i>
-    </p>
-    <div class="flex gap-4">
+<li class="h-full">
+  <a
+    href={`/project/${project.id}/`}
+    class="group flex h-full flex-col overflow-hidden rounded-md border-2 border-slate-200 bg-white transition-colors hover:border-purple-500 focus-visible:border-purple-500 focus-visible:outline-none dark:border-slate-700 dark:bg-slate-800 dark:hover:border-purple-300 dark:focus-visible:border-purple-300"
+  >
+    <div class="border-b-2 border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-700">
       {
-        project.data.updatedDate ? (
-          <FormattedDate
-            class="col-span-8 md:col-span-3 lg:col-span-2 italic text-slate-600 dark:text-slate-300"
-            date={project.data.updatedDate}
-            options={{ hour: "numeric", minute: "numeric" }}
-          >
-            <span slot="prepend">Last Updated:&nbsp;</span>
-          </FormattedDate>
+        coverImage ? (
+          <Image
+            src={coverImage}
+            alt={alt}
+            widths={[400, 720, 1080]}
+            sizes={sizes}
+            class={imageClass}
+          />
+        ) : image ? (
+          <img src={image} alt={alt} loading="lazy" decoding="async" class={imageClass} />
         ) : (
-          <FormattedDate
-            class="col-span-8 md:col-span-3 lg:col-span-2 italic text-slate-600 dark:text-slate-300"
-            date={project.data.createdDate}
-            options={{ hour: "numeric", minute: "numeric" }}
-          >
-            <span slot="prepend">Published:&nbsp;</span>
-          </FormattedDate>
+          <Image
+            src={placeholderHero}
+            alt=""
+            widths={[400, 720]}
+            sizes={sizes}
+            class={imageClass}
+          />
         )
       }
     </div>
-  </div>
+    <div class="flex flex-1 flex-col gap-2 p-4">
+      <h2
+        class="text-lg font-bold leading-snug text-slate-900 group-hover:text-purple-600 dark:text-slate-100 dark:group-hover:text-purple-300"
+      >
+        {title}
+      </h2>
+      <p class="line-clamp-3 text-sm text-slate-700 dark:text-slate-300">
+        {description}
+      </p>
+      <div
+        class="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-slate-600 dark:text-slate-400"
+      >
+        {
+          updatedDate ? (
+            <FormattedDate date={updatedDate}>
+              <span slot="prepend">Updated&nbsp;</span>
+            </FormattedDate>
+          ) : (
+            <FormattedDate date={createdDate}>
+              <span slot="prepend">Published&nbsp;</span>
+            </FormattedDate>
+          )
+        }
+        {
+          isInactive && (
+            <span class="rounded-sm bg-slate-200 px-2 py-0.5 font-semibold uppercase tracking-wide text-slate-700 dark:bg-slate-700 dark:text-slate-200">
+              Inactive
+            </span>
+          )
+        }
+      </div>
+    </div>
+  </a>
 </li>
-
-<style>
-  .project-image-container {
-    padding-bottom: 5px;
-    max-height: 150px;
-    overflow-y: hidden;
-    position: relative;
-  }
-  .project-image {
-    position: relative;
-    margin-top: 50%;
-    transform: translateY(-50%);
-  }
-</style>

@@ -4,9 +4,10 @@ permalink: /projects/compost
 name: Smart Composter
 description: Smart composter using IoT Sensors and the Grow-IoT library.
   Project from Science Hack Day 2016
-coverImage: ../../images/grow-polymer-elements.png
+coverImage: ../../images/grow-polymer-elements.webp
 imageAlt: "Grow Elements in Polymer"
 createdDate: "2016-11-12T00:00:00.000Z"
+status: inactive
 pubDate: "2016-11-12T00:00:00.000Z"
 ---
 
@@ -28,11 +29,11 @@ I also helped Jake integrate d3 charts with his Polymer app.
 
 [Github Page](https://github.com/CommonGarden/grow-elements)
 
-![Grow Elements](../../images/grow-polymer-elements.png)
+![Grow Elements](../../images/grow-polymer-elements.webp)
 
 ## Documentation
 
-![Compost poster for science hack day](../../images/compost-poster.png)
+![Compost poster for science hack day](../../images/compost-poster.webp)
 
 ![pH Schematics](https://github.com/jermspeaks/compost/blob/master/schematics/pH_I2C_schem.png?raw=true)
 

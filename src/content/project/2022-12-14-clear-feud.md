@@ -3,7 +3,7 @@ title: Clear Feud
 name: Clear Feud
 description: Family Feud made for Clear Labs to make an interactive way on how to develop software
 project_link: https://clearly-feud.vercel.app
-coverImage: ../../images/clear-feud.png
+coverImage: ../../images/clear-feud.webp
 imageAlt: Screenshot of the clear feud app
 createdDate: "2022-12-14T00:00:00.000Z"
 pubDate: "2022-12-14T00:00:00.000Z"
@@ -92,4 +92,4 @@ The website is [live](https://clearly-feud.vercel.app), so try it out!
 
 This app was built with [Create React App](https://create-react-app.dev/).
 
-![Screenshot of the clear feud game](../../images/clear-feud.png)
+![Screenshot of the clear feud game](../../images/clear-feud.webp)

@@ -5,8 +5,9 @@ name: Garbage In Garbage Out
 description:
   Data exploration of inflows and outflows of city trash to other cities. Data from the US Commodities Survey from 2012.
   Project from Science Hack Day 2017
-coverImage: "../../images/gigo.png"
+coverImage: "../../images/gigo.webp"
 createdDate: "2017-10-15T00:00:00.000Z"
+status: inactive
 pubDate: "2017-10-15T00:00:00.000Z"
 imageAlt: Data visualization for garbage data
 project_link: https://jermspeaks.github.io/garbage-in-garbage-out/
@@ -35,7 +36,7 @@ Here's the static visualization from Circos. [Circos Raw Data](https://mkweb.bcg
 
 You can [check out the website for the interactive visualization](https://jermspeaks.github.io/garbage-in-garbage-out/).
 
-<img src="/images/gigo.png" alt="map with data overlayed of trash inflows and outflows given city"/>
+![map with data overlayed of trash inflows and outflows given city](../../images/gigo.webp)
 
 ## Credits
 

@@ -3,7 +3,7 @@ title: Craft By Zen Redesign
 name: Craft By Zen Redesign
 description: 'Previous official "Craft By Zen" Website changelog. Officially retired 2024-07-25.'
 project_link: https://craftbyzen.com/
-coverImage: ../../images/craftbyzen-screenshot.png
+coverImage: ../../images/craftbyzen-screenshot.webp
 imageAlt: This website as a screenshot
 createdDate: "2023-05-01T00:00:00.000Z"
 pubDate: "2023-05-01T00:00:00.000Z"
