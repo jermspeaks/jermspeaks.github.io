@@ -4,7 +4,7 @@ permalink: /projects/conversion-common-tools
 description: A tool for beautifying JSON quickly. Updated to include GraphQL queries.
 createdDate: "2023-03-17T00:00:00.000Z"
 pubDate: "2023-03-17T00:00:00.000Z"
-updatedDate: "2024-07-25T00:00:00.000Z"
+updatedDate: "2026-12-09T00:00:00.000Z"
 coverImage: "../../images/json-editor.webp"
 imageAlt: "JSON Editor"
 ---
@@ -13,12 +13,9 @@ import JSONEditor from "../../components/JSONEditor.svelte";
 
 I often need to beautify JSON, so I created this tool to help me do it quickly.
 
-## JSON Editor
-
 <JSONEditor client:load />
 
-Mostly this is a beautifying JSON tool.
-
-Extra features:
-
-- If it sees there is a `query` property in the JSON, it will assume it is a GraphQL query or mutation and you can ask it to extract the query to read the string without all of the newlines.
+- **Format**, **Minify** or **Sort keys**, with 2-space, 4-space or tab indents. Press ⌘/Ctrl + Enter to format.
+- The status bar checks your JSON as you type and points to the line and column of any error.
+- Drop a `.json` file onto the editor to open it. Your last input is saved in this browser.
+- If the JSON has a `query` string (a GraphQL request body), the **GraphQL** tab shows the query on its own, highlighted and without the escaped newlines.
