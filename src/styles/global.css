@@ -776,3 +776,106 @@ h6 {
 .prose .not-content :where(a:hover) {
   color: inherit;
 }
+
+/* Webmentions (likes, reposts, replies) at the end of a post.
+   Elements are built client-side, so styles live here instead of a scoped block. */
+.prose .webmentions {
+  margin-top: 2.5em;
+}
+
+.prose .webmentions :where(h2, h3) {
+  font-family: inherit;
+}
+
+.prose .webmentions__title {
+  font-size: 1.25rem;
+  margin: 0 0 0.25em;
+}
+
+.prose .webmentions__summary {
+  color: rgb(100 116 139);
+  font-size: 0.9rem;
+  margin: 0 0 1em;
+}
+
+.prose .webmentions__group h3 {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  margin: 1.25em 0 0.5em;
+  text-transform: uppercase;
+}
+
+.prose .webmentions :where(ul, ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.prose .webmentions :where(li) {
+  margin: 0;
+  padding: 0;
+}
+
+.prose .webmentions li::marker {
+  content: none;
+}
+
+.prose .webmentions__faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.prose .webmentions__group a {
+  background: none;
+  text-decoration: none;
+}
+
+.prose .webmentions .webmentions__avatar {
+  align-items: center;
+  background: rgb(226 232 240);
+  border-radius: 9999px;
+  color: rgb(71 85 105);
+  display: inline-flex;
+  font-size: 0.8rem;
+  height: 2rem;
+  justify-content: center;
+  margin: 0;
+  object-fit: cover;
+  width: 2rem;
+}
+
+.prose .webmentions__replies {
+  display: grid;
+  gap: 1.25em;
+}
+
+.prose .webmentions__reply header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  gap: 0.5rem;
+}
+
+.prose .webmentions__date {
+  color: rgb(100 116 139);
+  font-weight: 400;
+}
+
+.prose .webmentions__reply p {
+  margin: 0.35em 0 0 2.5rem;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+  .prose .webmentions .webmentions__avatar {
+    background: rgb(51 65 85);
+    color: rgb(203 213 225);
+  }
+  .prose .webmentions__summary,
+  .prose .webmentions__date {
+    color: rgb(148 163 184);
+  }
+}
