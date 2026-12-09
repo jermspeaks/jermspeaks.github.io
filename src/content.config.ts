@@ -17,6 +17,8 @@ const writing = defineCollection({
       heroImageAlt: z.string().default("Cover image for blog post"),
       // Magazine-style typography: drop cap and small-caps opening line
       magazine: z.boolean().default(false),
+      // Bluesky post that shares this article (bsky.app URL), for the replies prompt
+      bluesky: z.string().url().optional(),
       minutesRead: z.string().optional(),
       pubDate: z
         .string()

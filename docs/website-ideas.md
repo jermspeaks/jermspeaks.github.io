@@ -28,7 +28,6 @@ Parked ideas for craftbyzen.com, roughly prioritized. Move items up or down as i
 
 - **Expand ⌘ search into a command palette.** Search already opens with ⌘/. Extend it to jump to headings on the current page and to site pages, with fuzzy matching.
 - **Backlinks + wiki links.** Show "links to this page" at the bottom of a post (like [Maggie Appleton](https://maggieappleton.com/still-cant-draw)), and support `[[wiki links]]` in content via [remark-wiki-link](https://github.com/landakram/remark-wiki-link). Pairs well with writing in Obsidian.
-- **Webmentions.** Show replies/likes from elsewhere on the web; natural follow-up to backlinks.
 - **Blogroll widget**, like [Kottke's](https://kottke.org/).
 
 ### About / Me

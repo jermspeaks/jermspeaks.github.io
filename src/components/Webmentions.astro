@@ -1,0 +1,176 @@
+---
+// Likes, reposts and replies for a page, received through webmention.io.
+// Bluesky (and other social) responses arrive via Bridgy backfeed
+// (https://brid.gy), which sends them to webmention.io as webmentions.
+// Fetched in the browser so new responses show up without a rebuild.
+interface Props {
+  url: string;
+  /** Optional link to the post's Bluesky thread, for a "reply" prompt. */
+  bluesky?: string;
+}
+
+const { url, bluesky } = Astro.props;
+---
+
+<section
+  class="webmentions prose-measure font-sans"
+  data-url={url}
+  hidden={!bluesky}
+>
+  <h2 class="webmentions__title">Responses</h2>
+  <p class="webmentions__summary" data-summary>
+    {
+      bluesky && (
+        <>
+          Like, repost or reply on{" "}
+          <a href={bluesky} rel="noopener">
+            Bluesky
+          </a>{" "}
+          and it will show up here.
+        </>
+      )
+    }
+  </p>
+  <div class="webmentions__group" data-group="likes" hidden>
+    <h3>Likes</h3>
+    <ul class="webmentions__faces"></ul>
+  </div>
+  <div class="webmentions__group" data-group="reposts" hidden>
+    <h3>Reposts</h3>
+    <ul class="webmentions__faces"></ul>
+  </div>
+  <div class="webmentions__group" data-group="replies" hidden>
+    <h3>Replies</h3>
+    <ol class="webmentions__replies"></ol>
+  </div>
+</section>
+
+<script>
+  type Mention = {
+    "wm-property": string;
+    "wm-id": number;
+    url: string;
+    published?: string;
+    "wm-received"?: string;
+    author?: { name?: string; photo?: string; url?: string };
+    content?: { text?: string };
+  };
+
+  function el<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    props: Partial<HTMLElementTagNameMap[K]> = {},
+    ...children: (Node | string)[]
+  ) {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  }
+
+  function avatar(m: Mention) {
+    const name = m.author?.name || "Someone";
+    if (!m.author?.photo) {
+      return el(
+        "a",
+        { href: m.author?.url || m.url, title: name, className: "webmentions__avatar" },
+        name.charAt(0).toUpperCase(),
+      );
+    }
+    const img = el("img", {
+      src: m.author.photo,
+      alt: name,
+      loading: "lazy",
+      width: 32,
+      height: 32,
+      className: "webmentions__avatar",
+    });
+    return el("a", { href: m.author?.url || m.url, title: name }, img);
+  }
+
+  // Only allow http(s) links and images from mention data.
+  const isHttp = (u?: string) => !!u && /^https?:\/\//.test(u);
+  function sanitize(m: Mention) {
+    if (!isHttp(m.url)) return false;
+    if (m.author) {
+      if (!isHttp(m.author.url)) m.author.url = m.url;
+      if (!isHttp(m.author.photo)) m.author.photo = undefined;
+    }
+    return true;
+  }
+
+  async function load(section: HTMLElement) {
+    const url = section.dataset.url!;
+    // Responses may target the URL with or without the trailing slash or www.
+    const bare = url.replace(/\/$/, "");
+    const targets = new Set([url, bare, `${bare}/`]);
+    for (const t of [...targets]) {
+      targets.add(t.replace("://", "://www."));
+    }
+    const params = new URLSearchParams({ "per-page": "200" });
+    targets.forEach((t) => params.append("target[]", t));
+
+    let mentions: Mention[] = [];
+    try {
+      const res = await fetch(`https://webmention.io/api/mentions.jf2?${params}`);
+      if (!res.ok) return;
+      mentions = ((await res.json()).children ?? []).filter(sanitize);
+    } catch {
+      return;
+    }
+    if (!mentions.length) return;
+
+    const likes = mentions.filter((m) => m["wm-property"] === "like-of");
+    const reposts = mentions.filter((m) => m["wm-property"] === "repost-of");
+    const replies = mentions
+      .filter((m) =>
+        ["in-reply-to", "mention-of"].includes(m["wm-property"]) &&
+        m.content?.text,
+      )
+      .sort((a, b) =>
+        (a.published || a["wm-received"] || "").localeCompare(
+          b.published || b["wm-received"] || "",
+        ),
+      );
+
+    const fill = (name: string, items: Mention[], render: (m: Mention) => Node) => {
+      if (!items.length) return;
+      const group = section.querySelector<HTMLElement>(`[data-group="${name}"]`)!;
+      group.querySelector("h3")!.textContent += ` (${items.length})`;
+      group.querySelector("ul, ol")!.append(
+        ...items.map((m) => el("li", {}, render(m))),
+      );
+      group.hidden = false;
+    };
+
+    fill("likes", likes, avatar);
+    fill("reposts", reposts, avatar);
+    fill("replies", replies, (m) => {
+      const date = m.published || m["wm-received"];
+      return el(
+        "article",
+        { className: "webmentions__reply" },
+        el(
+          "header",
+          {},
+          avatar(m),
+          el("a", { href: m.author?.url || m.url }, m.author?.name || "Someone"),
+          date
+            ? el(
+                "a",
+                { href: m.url, className: "webmentions__date" },
+                new Date(date).toLocaleDateString(undefined, {
+                  dateStyle: "medium",
+                }),
+              )
+            : "",
+        ),
+        el("p", {}, m.content!.text!),
+      );
+    });
+
+    section.hidden = false;
+  }
+
+  document
+    .querySelectorAll<HTMLElement>("section.webmentions")
+    .forEach((s) => load(s));
+</script>
