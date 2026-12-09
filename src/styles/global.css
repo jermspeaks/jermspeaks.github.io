@@ -371,6 +371,17 @@ h6 {
   margin-bottom: 0;
 }
 
+/* Home page feed (articles and streams): smaller serif text with paragraph spacing */
+.prose.prose--feed {
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: 0.875rem;
+}
+
+.prose.prose--feed :where(p) {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+}
+
 .prose :where(a) {
   color: #2563eb;
   text-decoration: underline;
