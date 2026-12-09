@@ -122,11 +122,11 @@ if (needsFetch) {
   href={url}
   target="_blank"
   rel="noopener noreferrer"
-  class="block border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 no-underline [&_a]:no-underline"
+  class="link-preview block border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 no-underline [&_a]:no-underline"
 >
   <div class={size === 'lg' ? 'flex flex-col' : 'flex flex-col md:flex-row'}>
     {metadata.image && (
-      <div class={size === 'lg' ? 'w-full' : 'md:w-48 flex-shrink-0'}>
+      <div class={size === 'lg' ? 'w-full' : 'relative md:w-36 flex-shrink-0'}>
         <img
           src={metadata.image}
           alt={metadata.title || "Link preview image"}
@@ -135,20 +135,20 @@ if (needsFetch) {
               ? 'w-full h-96 object-cover' 
               : size === 'sm' 
                 ? 'w-full h-16 object-cover' 
-                : 'w-full h-32 md:h-full object-cover'
+                : 'w-full h-32 md:absolute md:inset-0 md:h-full object-cover'
           }
         />
       </div>
     )}
 
-    <div class="p-4 flex-1">
+    <div class="p-3 flex-1 md:min-h-24">
       <div class="text-md mb-1 line-clamp-2">
         <span class="font-semibold text-gray-900 dark:text-gray-100">{metadata.title || "Untitled"}</span>
         <span class="text-xs text-gray-500 dark:text-gray-500"> · {new URL(url).hostname}</span>
       </div>
 
       {size !== 'sm' && (
-        <p class="text-sm text-gray-700 dark:text-gray-300 mb-2 line-clamp-2">
+        <p class="text-sm text-gray-700 dark:text-gray-300 mt-1 mb-0 line-clamp-2">
           {overrideDescription || metadata.description || "No description available"}
         </p>
       )}

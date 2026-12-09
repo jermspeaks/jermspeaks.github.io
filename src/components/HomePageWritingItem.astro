@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import RelativeDate from "./RelativeDate.astro";
+import PostTypeBadge from "./PostTypeBadge.astro";
 import ProseArticle from "./ProseArticle.astro";
 
 export interface Props {
@@ -16,11 +17,12 @@ const { Content } = await render(item);
 
 <div class="max-w-none dark:text-white">
   <a
-    class="text-lg md:text-xl font-semibold my-4 hover:underline hover:text-purple-500 visited:text-amber-600 dark:visited:text-purple-300 inline-block"
+    class="font-heading text-lg md:text-xl font-semibold hover:underline hover:text-purple-500 visited:text-amber-600 dark:visited:text-purple-300"
     href={`/blog/${id}/`}
   >
     {title}
   </a>
+  <PostTypeBadge type="article" />
   <div class="text-xs italic mb-2 text-slate-600 dark:text-slate-400">
     Posted <RelativeDate
       class="col-span-8 md:col-span-3 lg:col-span-2 italic text-slate-600 dark:text-slate-300"
