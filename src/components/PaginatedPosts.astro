@@ -21,7 +21,7 @@ const { posts, showSubscriptionBanner = false } = Astro.props;
 // Helper function to generate consistent class names for post items
 const getPostItemClasses = (index: number) => {
   const baseClasses = ["dark:text-white", "my-2"];
-  const borderClasses = index > 0 ? "border-t border-dashed border-gray-300 dark:border-gray-600 pt-4" : "";
+  const borderClasses = index > 0 ? "border-t border-dashed border-gray-500 dark:border-gray-500 pt-4" : "";
   return [...baseClasses, borderClasses].filter(Boolean);
 };
 ---
