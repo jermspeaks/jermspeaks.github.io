@@ -1,0 +1,24 @@
+---
+// Small flat label that says what kind of post an item is (e.g. on the home page feed).
+export interface Props {
+  type: "article" | "stream";
+}
+
+const { type } = Astro.props;
+const styles = {
+  article:
+    "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200",
+  stream:
+    "bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200",
+};
+const labels = { article: "Article", stream: "Stream" };
+---
+
+<span
+  class:list={[
+    "ml-2 inline-block rounded-sm px-1.5 py-0.5 align-middle font-sans text-xs font-semibold uppercase tracking-wide not-italic",
+    styles[type],
+  ]}
+>
+  {labels[type]}
+</span>

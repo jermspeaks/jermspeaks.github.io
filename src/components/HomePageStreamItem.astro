@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
-import FormattedDate from "./FormattedDate.astro";
+import RelativeDate from "./RelativeDate.astro";
+import PostTypeBadge from "./PostTypeBadge.astro";
 import ProseArticle from "./ProseArticle.astro";
 
 export interface Props {
@@ -19,8 +20,9 @@ const { Content } = await render(item);
     class="font-heading text-lg md:text-xl font-semibold hover:underline hover:text-purple-500 visited:text-amber-600 dark:visited:text-purple-300"
     href={`/curation/stream/link/${id}`}>{title}</a
   >
+  <PostTypeBadge type="stream" />
   <div class="text-xs italic mb-2 text-slate-600 dark:text-slate-400">
-    Posted <FormattedDate
+    Posted <RelativeDate
       date={item.data.pubDate}
       options={{ hour: "numeric", minute: "numeric" }}
     />

@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import ProseArticle from "./ProseArticle.astro";
-import FormattedDate from "./FormattedDate.astro";
+import RelativeDate from "./RelativeDate.astro";
 
 export interface Props {
   item: CollectionEntry<"stream">;
@@ -26,7 +26,7 @@ const { Content } = await render(item);
             href={`/curation/stream/link/${id}`}>{title}</a
           >
         </div>
-        <FormattedDate
+        <RelativeDate
           class="italic text-sm"
           date={item.data.pubDate}
           options={{ hour: "numeric", minute: "numeric" }}
