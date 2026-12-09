@@ -3,6 +3,7 @@
 // all pages through the use of the <BaseHead /> component.
 import "$lib/styles/global.css";
 import "$lib/styles/app.css";
+import { SITE_DESCRIPTION } from "$lib/consts";
 
 export interface Props {
   title: string;
@@ -20,7 +21,7 @@ const defaultDate = new Date().toISOString();
 
 const {
   author = "Jeremy Wong",
-  description,
+  description: rawDescription,
   image = "/meta-social.png",
   imageAlt = "Craft By Zen Hero Image",
   publishedDate = defaultDate,
@@ -28,6 +29,11 @@ const {
   title,
   twitterHandle = "@jermspeaks",
 } = Astro.props;
+
+// Fall back to the site description so previews never show an empty blurb.
+const description = rawDescription?.trim() || SITE_DESCRIPTION;
+// Social crawlers need an absolute image URL.
+const socialImage = new URL(srcImage ?? image, Astro.site ?? Astro.url);
 
 const umamiTrackingCode = import.meta.env.PUBLIC_UMAMI_TRACKING_CODE;
 const base = import.meta.env.BASE_URL;
@@ -60,13 +66,7 @@ const base = import.meta.env.BASE_URL;
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-{
-  srcImage ? (
-    <meta property="og:image" content={srcImage} />
-  ) : (
-    <meta property="og:image" content={new URL(image, Astro.url)} />
-  )
-}
+<meta property="og:image" content={socialImage} />
 
 <meta property="og:image:alt" content={imageAlt} />
 
@@ -82,7 +82,7 @@ const base = import.meta.env.BASE_URL;
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta property="twitter:image" content={socialImage} />
 <meta property="twitter:site" content={twitterHandle} />
 
 <!-- Google / Search Engine Tags -->

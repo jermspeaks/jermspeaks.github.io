@@ -183,6 +183,7 @@
   --prose-inline-pad: 2rem;
   --prose-link-underline: rgb(148 163 184);
   --prose-link-underline-hover: #2563eb;
+  --prose-link-highlight: rgb(168 85 247 / 0.16);
   --prose-list-marker: var(--color-header);
   --prose-nested-list-marker: #7c3aed;
   --prose-hr-accent: #6366f1;
@@ -202,6 +203,7 @@
     --color-page-bg: #1c1b1a;
     --prose-link-underline: rgb(71 85 105);
     --prose-link-underline-hover: rgb(96 165 250);
+    --prose-link-highlight: rgb(192 132 252 / 0.2);
     --prose-list-marker: rgb(241 245 249);
     --prose-nested-list-marker: rgb(192 132 252);
     --prose-hr-accent: rgb(129 140 248);
@@ -365,11 +367,35 @@ body {
   text-decoration-color: var(--prose-link-underline);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
+  /* Playful hover: a highlighter sweeps in from the left while the underline dips. */
+  background-image: linear-gradient(
+    var(--prose-link-highlight),
+    var(--prose-link-highlight)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-radius: 0.15em;
+  transition:
+    background-size 250ms ease-out,
+    color 150ms ease-out,
+    text-decoration-color 150ms ease-out,
+    text-underline-offset 150ms ease-out;
 }
 
-.prose :where(a:hover) {
+.prose :where(a:hover, a:focus-visible) {
   color: #a855f7;
   text-decoration-color: var(--prose-link-underline-hover);
+  text-underline-offset: 5px;
+  background-size: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose :where(a) {
+    transition: none;
+  }
 }
 
 .prose :where(a:visited) {
@@ -381,7 +407,7 @@ body {
     color: rgb(96 165 250);
   }
 
-  .prose :where(a:hover) {
+  .prose :where(a:hover, a:focus-visible) {
     color: rgb(192 132 252);
     text-decoration-color: var(--prose-link-underline-hover);
   }
@@ -667,6 +693,11 @@ body {
   margin-top: 0.5rem;
 }
 
+/* Heading anchor icons keep their plain look */
+.prose :where(h1, h2, h3, h4, h5, h6) > :where(a[aria-hidden="true"]) {
+  background-image: none;
+}
+
 /* Embeds inside markdown: avoid inheriting article link/body treatments */
 .prose .not-content {
   margin-block: 1.25em;
@@ -675,6 +706,7 @@ body {
 .prose .not-content :where(a) {
   color: inherit;
   text-decoration: inherit;
+  background-image: none;
 }
 
 .prose .not-content :where(a:hover) {
