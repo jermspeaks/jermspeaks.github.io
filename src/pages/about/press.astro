@@ -35,7 +35,7 @@ import ProseArticle from "../../components/ProseArticle.astro";
             <div>
               Hackbright: "React 2.0 Workshop". <a
                 href="https://docs.google.com/presentation/d/1HkLNSlvYIOQUarNPUjV8vmerjVCSj9M2uFknI71Wkfw/edit?usp=sharing"
-                >Presetation</a
+                >Presentation</a
               >, <a href="https://github.com/jermspeaks/hackbright-react-2"
                 >Repo</a
               >
@@ -53,18 +53,10 @@ import ProseArticle from "../../components/ProseArticle.astro";
         </li>
         <li>
           <div class="flex flex-col md:flex-row">
-            <time
-              datetime={new Date("2015-11-24").toISOString()}
+            <FormattedDate
               class="italic pe-4 shrink-0 grow-0 md:basis-[150px]"
-            >
-              {
-                new Date("2015-11-24").toLocaleDateString("en-us", {
-                  year: "numeric",
-                  month: "short",
-                  day: "numeric",
-                })
-              }
-            </time>
+              date={new Date("2015-11-24")}
+            />
             <div>
               Interview with <a
                 href="https://www.yerrington.net/"

@@ -1,14 +1,20 @@
 ---
 title: "🧑🏽‍💻 / Colophon"
 order: 3
-lastUpdated: "2024-07-25T22:11:20.587Z"
+lastUpdated: "2026-12-09T08:00:00.000Z"
 ---
 
 In printmaking, this is a brief statement at the end of a book or manuscript, typically used to describe the details of its production. For this website, it is how the site is made.
 
 ### Tech Stack
 
-This website is built with [Astro](https://astro.build/), [Tailwind](https://tailwindcss.com/), [Github Pages](https://pages.github.com/), and [Netlify](https://www.netlify.com/). Interactive components are written in [Svelte](https://svelte.dev/). Analytics are captured in [Umami](https://umami.is/), which is an alternative to Google Analytics, is [open source](https://github.com/umami-software/umami), and [privacy-focused](https://umami.is/privacy).
+This website is built with [Astro](https://astro.build/) and written in Markdown and [MDX](https://mdxjs.com/). Interactive pieces, like the tools in [projects](/project), are [Svelte](https://svelte.dev/) components, and styling is [Tailwind CSS](https://tailwindcss.com/) plus a hand-written stylesheet for long-form text. A few small [remark and rehype](https://unifiedjs.com/) plugins add heading anchors, figure captions, external link icons and callouts.
+
+The source is [on GitHub](https://github.com/jermspeaks/jermspeaks.github.io). Every push to `main` builds the site twice: GitHub Actions deploys it to [GitHub Pages](https://pages.github.com/), and [Netlify](https://www.netlify.com/) builds and hosts it as well.
+
+The code editors in the playground tools use [CodeMirror](https://codemirror.net/), with code highlighting from [Shiki](https://shiki.style/).
+
+Analytics are captured in [Umami](https://umami.is/), which is an alternative to Google Analytics, is [open source](https://github.com/umami-software/umami), and [privacy-focused](https://umami.is/privacy).
 
 The previous site was built using Jekyll, Sass, Bourbon, Neat, and Netlify. I wrote a short blog post about this [here](/blog/2023-05-02-website-rewrite/).
 
@@ -16,11 +22,19 @@ The [newsletter](/curation/newsletter) is powered by [Buttondown](https://button
 
 The domain is registered with [Hover](https://www.hover.com/).
 
+### Costs
+
+Running this site costs about $20 every two years, which is the domain renewal. Hosting on GitHub Pages and Netlify, and the free tiers of Umami and Buttondown, cover the rest.
+
+### Conversations
+
+Some posts are shared on [Bluesky](https://bsky.app/profile/jermspeaks.bsky.social). Likes, reposts and replies there come back to the post through [Bridgy](https://brid.gy/) and [webmention.io](https://webmention.io/), and show up at the bottom of the article.
+
 ### Typography
 
-This website uses “Brother 1816”, a font by Ignacio Corbo and Fernando Díaz of [TipoType](https://tipotype.com/). The previous font we used for decorating the newsletter was Festivo LC Basic Dots by [Ahmet Altun](https://www.fontspring.com/foundry/ahmet-altun).
+Body text uses “Brother 1816”, a font by Ignacio Corbo and Fernando Díaz of [TipoType](https://tipotype.com/). Titles and headings are set in [Newsreader](https://fonts.google.com/specimen/Newsreader), a serif by Production Type, loaded through Astro's Fonts API. The previous font we used for decorating the newsletter was Festivo LC Basic Dots by [Ahmet Altun](https://www.fontspring.com/foundry/ahmet-altun).
 
-I love using Futura when I have time to go to the letterpress shop at [San Francisco Centter for the Book](https://sfcb.org/).
+I love using Futura when I have time to go to the letterpress shop at [San Francisco Center for the Book](https://sfcb.org/).
 
 <!-- https://www.happyhues.co/palettes/11 -->
 
@@ -32,7 +46,7 @@ All timestamps are in `America/Los_Angeles` timezone. This is because I am predo
 
 This section documents the tokens and layout conventions used on the site. Long-form markdown is styled with the `.prose` classes in [`src/styles/global.css`](https://github.com/jermspeaks/jermspeaks.github.io/blob/main/src/styles/global.css) instead of the Tailwind Typography plugin.
 
-**Type.** Body copy uses Brother 1816 (see above). A modular scale is defined as CSS custom properties on `:root`:
+**Type.** Body copy uses Brother 1816 and headings use Newsreader (see above). A modular scale is defined as CSS custom properties on `:root`:
 
 | Token | Default (mobile) | Wide (≥800px) |
 | ----- | ---------------- | ------------- |
@@ -47,7 +61,7 @@ The ratio is **1.2** by default and **1.33** from 800px up. Article headings ins
 
 **Color.** Base palette variables (also in `:root`):
 
-- `--color-page-bg` — page background (`#f9f4ef` light; dark mode uses `#1C1B1A`)
+- `--color-page-bg` — page background (`#f9f4ef` light; dark mode uses `#1c1b1a`)
 - `--color-content` — primary text on the older variable-based flow (`#444`)
 - `--color-header` — `#222`
 - `--color-link` — `#3273dc`
@@ -58,4 +72,4 @@ Many screens also use Tailwind’s slate/gray scales and **interaction** accents
 
 **Layout.** The main feed column is `max-w-xl` with `md:max-w-2xl`, centered (`mx-auto`), matching [`HomePagePosts.astro`](https://github.com/jermspeaks/jermspeaks.github.io/blob/main/src/components/HomePagePosts.astro).
 
-**Source of truth.** Global font faces, page background, and the type scale live in `global.css`. Shared UI colors and radii extend the Tailwind theme in `tailwind.config.js`. The colophon is the human-readable contract for those files; if they drift, update this section.
+**Source of truth.** Global font faces, page background, and the type scale live in `global.css`. Shared UI colors and radii extend the Tailwind theme in `tailwind.config.js`, which `global.css` loads with `@config`. Light and dark mode follow the system setting (`prefers-color-scheme`). The colophon is the human-readable contract for those files; if they drift, update this section.
