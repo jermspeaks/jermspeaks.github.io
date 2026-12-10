@@ -95,6 +95,8 @@ const project = defineCollection({
       kind: z.string().default("project"),
       // Projects that are no longer maintained or were one-offs.
       status: z.enum(["active", "inactive"]).default("active"),
+      // Languages, frameworks and services the project is built with.
+      stack: z.array(z.string()).optional(),
     }),
 });
 

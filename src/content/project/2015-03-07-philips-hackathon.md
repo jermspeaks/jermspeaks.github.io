@@ -11,6 +11,7 @@ pubDate: "2015-03-07T00:00:00.000Z"
 coverImage: ../../images/philips-hackathon.webp
 imageAlt: Philips Hackathon Dashboard
 url: /coral-reef-game
+stack: ["AngularJS", "Chart.js", "Less", "Gulp"]
 ---
 
 As part of the Philips HealthSuite Digital Platform Hackathon, I created a dashboard for my team for an app for geriatrics.

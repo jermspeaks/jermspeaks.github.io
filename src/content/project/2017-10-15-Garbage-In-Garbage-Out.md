@@ -12,6 +12,7 @@ pubDate: "2017-10-15T00:00:00.000Z"
 imageAlt: Data visualization for garbage data
 project_link: https://jermspeaks.github.io/garbage-in-garbage-out/
 url: /garbage-in-garbage-out
+stack: ["D3.js", "TopoJSON", "Circos", "Rollup"]
 ---
 
 [Science Hack Day SF 2017 Project](https://sf.sciencehackday.org/hacks-2017/#hack_10)

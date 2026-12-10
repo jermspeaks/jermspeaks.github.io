@@ -11,6 +11,7 @@ status: inactive
 pubDate: "2016-04-02T00:00:00.000Z"
 coverImage: ../../images/mm-ibm-hack.webp
 imageAlt: "medicaremojo app screenshots"
+stack: ["IBM Watson"]
 ---
 
 I wrote a backend for an application that utilizes IBM Watson to pick out topics from an article extractor. I ingested a medicare document to see if it could find the keywords.

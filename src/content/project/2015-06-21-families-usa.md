@@ -9,6 +9,7 @@ status: inactive
 pubDate: "2015-06-21T00:00:00.000Z"
 coverImage: ../../images/families-medicare.webp
 imageAlt: "Screenshot of medicare interactive map"
+stack: ["AngularJS", "D3.js"]
 ---
 
 I implemented an Angular app to make an interactive map using d3 and a wrapper on top called datamaps.

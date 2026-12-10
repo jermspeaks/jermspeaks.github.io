@@ -7,6 +7,7 @@ updatedDate: "2026-11-02T00:00:00.000Z"
 coverImage: "../../images/lifelogging.webp"
 imageAlt: "Screenshot of the Lifelogging Today view with a year theme progress bar, reminders, habits with streaks, and upcoming events"
 status: active
+stack: ["Tauri", "Rust", "SQLite", "React", "TypeScript", "TanStack Query", "Tailwind CSS"]
 ---
 A desktop app built with Tauri, Rust, SQLite and React. Everything is stored in a single SQLite file on my machine.
 

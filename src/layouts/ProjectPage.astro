@@ -16,6 +16,7 @@ const {
   description,
   image,
   imageAlt,
+  stack,
   title,
   updatedDate,
 } = Astro.props;
@@ -45,6 +46,18 @@ const {
         <span class="font-bold">{title}</span>
       </TitleHeading>
       <ProseArticle>
+        {
+          stack && stack.length > 0 && (
+            <div class="prose-measure project-stack">
+              <p class="project-stack__label">Built with</p>
+              <ul class="project-stack__list">
+                {stack.map((tech) => (
+                  <li>{tech}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
         <slot />
       </ProseArticle>
       <div

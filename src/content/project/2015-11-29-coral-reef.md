@@ -10,6 +10,7 @@ pubDate: "2015-11-29T00:00:00.000Z"
 url: /coral-reef-game
 coverImage: ../../images/lego-coral.webp
 imageAlt: "Lego coral reef"
+stack: ["JavaScript", "Express", "Socket.IO", "Sass", "Grunt"]
 ---
 
 A Science Hack Day SF 2015 hack.

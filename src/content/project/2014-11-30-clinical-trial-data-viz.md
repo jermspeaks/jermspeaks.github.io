@@ -5,6 +5,7 @@ createdDate: "2014-11-30T00:00:00.000Z"
 pubDate: "2014-11-30T00:00:00.000Z"
 updatedDate: "2018-02-22T00:00:00.000Z"
 status: inactive
+stack: ["AngularJS", "Bootstrap", "Sass", "Gulp", "Express", "PostgreSQL"]
 ---
 Data from [ClinicalTrials.gov](https://clinicaltrials.gov/) is hard to browse as a list. This project plots trials on a map and lets you slice them by category, so the data is more interactive and usable.
 

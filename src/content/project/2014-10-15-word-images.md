@@ -8,6 +8,7 @@ status: inactive
 pubDate: "2014-10-15T00:00:00.000Z"
 coverImage: ../../images/word-image.webp
 imageAlt: Word to image app screenshot
+stack: ["Node.js", "Express", "EJS", "Flickr API"]
 ---
 
 When you search for a word, it displays the images for that word and related words. The application is supposed to show related images, so that will be on the next revision.

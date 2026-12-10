@@ -6,6 +6,7 @@ pubDate: "2026-11-30T00:00:00.000Z"
 coverImage: "../../images/manor-inventory.webp"
 imageAlt: "Screenshot of Manor Inventory showing the first floor plan, with each room labeled and its item count"
 status: active
+stack: ["TypeScript", "Hono", "Cloudflare Workers", "Cloudflare D1", "Vitest", "Playwright"]
 ---
 Keeps track of what's where at the Meremy Manor, with QR code labels and a floor plan. Runs on the Cloudflare free tier.
 
