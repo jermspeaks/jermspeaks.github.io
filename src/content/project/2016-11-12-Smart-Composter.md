@@ -45,3 +45,5 @@ I'm reading through Rodale's Composting book.
 I'm trying to determine which sensors are the most important to keep on the prototype.
 Then I'm buying those sensors and working with a colleage to put it together.
 The end goal is to draft a document on how to do this on Instructables.
+
+My repositories: [compost](https://github.com/jermspeaks/compost), [pH indicator](https://github.com/jermspeaks/ph-indicator) and [temperature gauge](https://github.com/jermspeaks/temperature-gauge).
