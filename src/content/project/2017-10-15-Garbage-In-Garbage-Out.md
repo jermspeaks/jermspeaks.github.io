@@ -48,3 +48,5 @@ You can [check out the website for the interactive visualization](https://jermsp
 - [Karina van Schaardenburg](twitter.com/kvanscha)
 - [Liz Pasekal](https://www.lizpasekal.com/)
 - [Michael Bonfiglio](twitter.com/michaelbonbon)
+
+[GitHub repository](https://github.com/jermspeaks/garbage-in-garbage-out)

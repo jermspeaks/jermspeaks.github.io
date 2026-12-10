@@ -43,3 +43,5 @@ If you'd like to learn more, please check out the slides below.
 - Julie Hui
 - Philippe Furlan
 - Jeremy Wong
+
+[GitHub repository](https://github.com/jermspeaks/GeronTech-Wear)
