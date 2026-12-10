@@ -11,12 +11,15 @@ import profilePicture from "../../images/profile-pic.png";
 const aboutItems = (await getCollection("about")).sort(
   (a, b) => a.data.order - b.data.order
 );
+const updatedDate = new Date(
+  Math.max(...aboutItems.map((item) => new Date(item.data.lastUpdated).valueOf()))
+);
 ---
 
 <AboutLayout
   description="Learn more about Jeremy"
   title="About Me"
-  updatedDate={new Date("April 27 2023")}
+  updatedDate={updatedDate}
 >
   <Image
     width={420}

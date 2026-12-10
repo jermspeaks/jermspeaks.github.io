@@ -32,9 +32,6 @@ Parked ideas for craftbyzen.com, roughly prioritized. Move items up or down as i
 
 ### About / Me
 
-- **Colophon: behind the code & costs.** Extend `/about/colophon` with the tech stack behind micro-projects and a cost breakdown of running the site (like [Buttondown's](https://buttondown.email/stack)).
-- **Press page: add interim talks** that were planned but not given.
-- **Support page** for people who want to support the work.
 - **Testimonials** from people I know and follow.
 - **Audio bio**, like [Debra Frasier's](https://www.debrafrasier.com/about-debra/), using the `<audio>` element.
 

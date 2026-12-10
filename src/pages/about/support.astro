@@ -1,0 +1,38 @@
+---
+import aboutLinks from "../../utils/aboutLinks";
+import AboutLayout from "../../layouts/About.astro";
+import NavigationLinks from "../../components/NavigationLinks.astro";
+import ProseArticle from "../../components/ProseArticle.astro";
+---
+
+<AboutLayout
+  title="Support"
+  description="Ways to support Craft By Zen"
+  updatedDate={new Date("2026-12-09T08:00:00.000Z")}
+>
+  <NavigationLinks slot="navigation" items={aboutLinks} />
+  <ProseArticle>
+    <p>
+      Everything on this site is free to read and use. If something here helped
+      you, here are a few ways to say thanks.
+    </p>
+    <h2>Buy me a coffee</h2>
+    <p>
+      <a href="https://www.buymeacoffee.com/jermspeaks">☕️ Buy me a coffee</a>.
+      Every cup is appreciated.
+    </p>
+    <h2>Other ways</h2>
+    <ul>
+      <li>
+        Subscribe to the <a href="/curation/newsletter">newsletter</a> or the
+        <a href="/rss.xml">RSS feed</a>.
+      </li>
+      <li>
+        Reply to a post on <a href="https://bsky.app/profile/jermspeaks.bsky.social"
+          >Bluesky</a
+        >. Responses show up at the bottom of the article.
+      </li>
+      <li>Share a post with someone who'd enjoy it.</li>
+    </ul>
+  </ProseArticle>
+</AboutLayout>
