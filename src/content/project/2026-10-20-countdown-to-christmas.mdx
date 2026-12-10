@@ -4,11 +4,22 @@ description: "Browse Hallmark Channel's 2026 Countdown to Christmas schedule, an
 createdDate: "2026-10-20T00:00:00.000Z"
 pubDate: "2026-10-20T00:00:00.000Z"
 updatedDate: "2026-12-07T00:00:00.000Z"
+coverImage: "../../images/countdown-to-christmas.webp"
+imageAlt: "Screenshot of Countdown to Christmas showing the days until Christmas and the next Hallmark premieres"
 status: active
 ---
+
+import LinkPreview from "../../components/LinkPreview.astro";
+import cover from "../../images/countdown-to-christmas.webp";
+
 Upcoming and recently aired movies, a calendar of the October to December lineup, and seeded Hallmark trope bingo cards saved in your browser. Built with Astro.
+
+<LinkPreview
+  url="https://countdown-to-christmas.vercel.app/"
+  title="Countdown to Christmas 2026"
+  image={cover.src}
+/>
 
 ## Links
 
 - [GitHub repository](https://github.com/jermspeaks/countdown-to-christmas)
-- [Live site](https://countdown-to-christmas.vercel.app)
