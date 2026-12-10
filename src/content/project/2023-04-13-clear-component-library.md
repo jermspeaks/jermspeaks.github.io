@@ -8,6 +8,7 @@ imageAlt: Storybook showing the skeleton for Clear Labs component library
 createdDate: "2023-04-13"
 pubDate: "2023-04-13"
 updatedDate: "2023-04-13"
+stack: ["React", "styled-components", "Storybook", "Vite"]
 ---
 
 - [GitHub Repo](https://github.com/jermspeaks/clear-component-library)

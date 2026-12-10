@@ -47,7 +47,7 @@ Short link posts. File: `src/content/stream/<ISO timestamp>.md(x)`, frontmatter 
 
 ### Projects (`project`)
 
-`src/content/project/YYYY-MM-DD-name.md(x)` with `title`, `description`, `pubDate`, `createdDate`, optional `updatedDate`, `coverImage` (local) or `image` (URL), `imageAlt`, and `status: active | inactive` (default `active`).
+`src/content/project/YYYY-MM-DD-name.md(x)` with `title`, `description`, `pubDate`, `createdDate`, optional `updatedDate`, `coverImage` (local) or `image` (URL), `imageAlt`, `status: active | inactive` (default `active`), and `stack` (a list such as `["Astro", "Tailwind CSS"]`, shown as a "Built with" row on the project page).
 
 ### Markdown features
 

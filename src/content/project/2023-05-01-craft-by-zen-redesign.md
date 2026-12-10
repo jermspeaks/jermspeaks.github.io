@@ -8,6 +8,7 @@ imageAlt: This website as a screenshot
 createdDate: "2023-05-01T00:00:00.000Z"
 pubDate: "2023-05-01T00:00:00.000Z"
 updatedDate: "2024-07-25T21:00:00.000Z"
+stack: ["Astro", "Tailwind CSS", "Svelte", "Netlify"]
 ---
 
 You can read all about my redesign in [my initial post](/blog/2023-05-02-website-rewrite/).

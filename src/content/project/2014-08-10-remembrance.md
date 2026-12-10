@@ -15,6 +15,7 @@ url: https://remembrance-dbc.herokuapp.com/
 createdDate: "2014-08-10T00:00:00.000Z"
 status: inactive
 pubDate: "2014-08-10T00:00:00.000Z"
+stack: ["Ruby on Rails", "PostgreSQL", "CoffeeScript", "jQuery", "Bootstrap", "Heroku"]
 ---
 
 ![Remembrance Homepage](../../images/remembrance.webp)

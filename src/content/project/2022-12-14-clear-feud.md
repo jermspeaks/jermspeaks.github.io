@@ -7,6 +7,7 @@ coverImage: ../../images/clear-feud.webp
 imageAlt: Screenshot of the clear feud app
 createdDate: "2022-12-14T00:00:00.000Z"
 pubDate: "2022-12-14T00:00:00.000Z"
+stack: ["React", "Create React App", "Vercel"]
 ---
 
 [GitHub Repo](https://github.com/jeremy-clearlabs/clearly-feud)

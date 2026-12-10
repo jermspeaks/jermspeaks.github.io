@@ -13,6 +13,7 @@ project_link: https://github.com/groundwaterhack/groundwaterhack.github.io
 coverImage: ../../images/groundwater-goal.webp
 imageAlt: Groundwater prototype
 # url: /projects/ng-pacman
+stack: ["Arduino"]
 ---
 
 ## Project Details

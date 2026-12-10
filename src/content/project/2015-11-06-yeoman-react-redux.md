@@ -7,6 +7,7 @@ status: inactive
 pubDate: "2015-06-21T00:00:00.000Z"
 coverImage: "../../images/yo-react-redux.webp"
 imageAlt: "Screenshot of terminal with yeoman generator"
+stack: ["Yeoman", "React", "Redux", "Gulp", "Mocha"]
 ---
 
 Yeoman is a code generator in Javascript. This open-source library is for generating React Components, Redux actions and reducers.

@@ -5,6 +5,7 @@ createdDate: "2024-07-26T00:00:00.000Z"
 pubDate: "2024-07-26T00:00:00.000Z"
 updatedDate: "2025-01-22T00:00:00.000Z"
 status: active
+stack: ["Astro", "MDX", "Tailwind CSS", "TypeScript"]
 ---
 Start a new content site with:
 

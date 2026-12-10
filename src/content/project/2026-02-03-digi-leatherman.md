@@ -7,6 +7,7 @@ updatedDate: "2026-03-11T00:00:00.000Z"
 coverImage: "../../images/digi-leatherman.webp"
 imageAlt: "Screenshot of Digital Leatherman's URL encode tool, with a sidebar of tool categories"
 status: active
+stack: ["Go", "React", "TypeScript", "Vite", "Tailwind CSS", "cmdk"]
 ---
 A Go API with a React front end for everyday string tools: URL and Base64 encoding, trimming, case conversion, Lorem Ipsum and more.
 

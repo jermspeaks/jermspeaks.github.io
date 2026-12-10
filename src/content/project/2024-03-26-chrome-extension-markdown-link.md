@@ -5,6 +5,7 @@ createdDate: "2024-03-26T00:00:00.000Z"
 pubDate: "2024-03-26T00:00:00.000Z"
 updatedDate: "2025-02-03T00:00:00.000Z"
 status: active
+stack: ["JavaScript", "Chrome Extensions (Manifest V3)", "Firefox Add-ons"]
 ---
 One click (or a hotkey) copies the page title and URL as a Markdown link, ready to paste into Obsidian, a blog post or docs.
 
