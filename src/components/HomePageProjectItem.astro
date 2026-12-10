@@ -8,7 +8,7 @@ export interface Props {
 }
 
 const { item } = Astro.props;
-const { data, slug } = item;
+const { data, id: slug } = item;
 const { pubDate, title, coverImage, imageAlt, description, updatedDate } = data;
 ---
 

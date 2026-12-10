@@ -47,7 +47,7 @@ const newsletterSeries =
   series.find(
     (s: CollectionEntry<"series">) => s.data.tag === newsletterSeriesTag,
   ) ?? null;
-const { slug: newsletterSeriesSlug, data: newsletterSeriesData } =
+const { id: newsletterSeriesSlug, data: newsletterSeriesData } =
   newsletterSeries ?? {};
 const newsletterSeriesTitle = newsletterSeriesData?.title ?? "";
 ---
