@@ -37,7 +37,13 @@ const {
 const socialImage =
   coverImage?.src ||
   heroImage ||
-  (await getImage({ src: placeholderHero, width: 1200, format: "jpg" })).src;
+  (await getImage({
+    src: placeholderHero,
+    width: 1200,
+    height: 630,
+    fit: "cover",
+    format: "jpg",
+  })).src;
 const hasUpdatedDate = updatedDate && updatedDate !== pubDate;
 const isNewsletter = tags.includes("newsletter");
 const newsletterSeriesTag = tags.filter((tag: string) =>
