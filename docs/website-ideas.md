@@ -6,11 +6,7 @@ Parked ideas for craftbyzen.com, roughly prioritized. Move items up or down as i
 
 ## P1 — Quick wins
 
-- **Copy-to-clipboard button on code blocks.**
-- **Placeholder hero image.** Use `src/images/placeholder-hero.png` (already in the repo, currently unused) for posts without a `heroImage`, including in OG/social previews.
-- **Relative dates on Writing.** Show "2 days ago" style dates in the writing list (keep the absolute date on hover/`<time>`).
-- **Lighter YouTube embeds.** Swap heavy iframes for a facade: [@astro-community/astro-embed-youtube](https://www.npmjs.com/package/@astro-community/astro-embed-youtube) (wraps [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed)).
-- **More playful link hovers.** Small animations on link hover/focus (respect `prefers-reduced-motion`).
+- **More playful link hovers.** Prose links already animate on hover/focus; extend small animations to links elsewhere on the site (respect `prefers-reduced-motion`).
 - **Check OG/social cards.** Run key pages through [opengraph.xyz](https://www.opengraph.xyz/) and fix anything missing.
 
 ## P2 — Worthwhile features
@@ -74,6 +70,6 @@ Parked ideas for craftbyzen.com, roughly prioritized. Move items up or down as i
 
 Removed from the list because the site already has them or they no longer apply:
 
-- Tag pages with post counts, tags on posts, image captions from alt text (`rehype-figure`), import aliases (`$lib`, `$components`), `tailwind-variants`, a frontmatter generator (`npm run create:writing`), link-preview cards (`LinkPreview`), minified output (Astro does it by default), Svelte components, and the Astro image integration (built into Astro now).
+- Code copy buttons, relative dates, placeholder hero/social image, and lite YouTube embeds (PR #926), tag pages with post counts, tags on posts, image captions from alt text (`rehype-figure`), import aliases (`$lib`, `$components`), `tailwind-variants`, a frontmatter generator (`npm run create:writing`), link-preview cards (`LinkPreview`), minified output (Astro does it by default), Svelte components, and the Astro image integration (built into Astro now).
 - A Netlify server/database: the site is now static with no adapter, so this is folded into the media catalogue item.
 - Unclear or unfinished notes: "90s quote style (unknown ref)", "AI has helped in…", the self-contradictory "short feed" (the stream covers this), the MDX table of components, and the media calendar (moved to Slowtube).
