@@ -1,5 +1,5 @@
 ---
-description: "I've spent two decades scrolling feeds and forgetting what I read. Interesting Finds is my lightweight fix: a feed where saving takes effort, so I only keep what I'll engage with."
+description: "I've spent two decades scrolling feeds and forgetting what I read. Interesting Finds is my fix: a feed where saving takes effort."
 draft: false
 pubDate: "2026-12-11T19:22:05.699Z"
 tags: ["essay", "reflection", "learning"]
