@@ -1,0 +1,44 @@
+# Migrating to Cloudflare Workers
+
+The site is fully static, so it deploys as Workers Static Assets (`wrangler.jsonc` → `./dist`) with no Worker script. This file tracks the migration off Netlify. Production stays on Netlify until the DNS cutover in step 5.
+
+## Status
+
+- [x] 1. Repo prep: `wrangler.jsonc`, `public/_headers`, `src/pages/404.astro`, `wrangler` dev dependency
+- [ ] 2. Replace search (Algolia's Netlify extension stops working off Netlify; plan is Pagefind)
+- [ ] 3. Connect the GitHub repo to Cloudflare Workers Builds
+- [ ] 4. Verify on `*.workers.dev`
+- [ ] 5. Domain and email cutover
+- [ ] 6. Cleanup
+
+## 3. Workers Builds
+
+- Build command `npm run build`, deploy command `npx wrangler deploy`.
+- Build variables: `NODE_VERSION=24` and `PUBLIC_UMAMI_TRACKING_CODE` (copy from `.env`). Drop the Algolia/Netlify variables once search is replaced.
+
+## 4. Verify on `*.workers.dev`
+
+Home, a post, `/rss.xml` (with `styles.xsl`), `/sitemap-index.xml`, search, trailing-slash URLs, a bad URL (custom 404), response headers (`curl -I`), and fonts.
+
+## 5. Domain and email cutover
+
+The domain is registered at Hover, and `jeremy@craftbyzen.com` is an email forward. Only the **nameservers** move; the registration stays at Hover.
+
+Before the switch:
+
+1. Export every DNS record from Hover (MX, TXT, CNAME, etc.) so nothing is lost.
+2. Add `craftbyzen.com` to Cloudflare as a zone (free plan) and compare its imported records with the export.
+3. Set up **Cloudflare Email Routing** for `jeremy@craftbyzen.com` and verify the destination address. It adds its own MX and SPF records, so don't copy Hover's mail records.
+4. If DNSSEC is on at Hover, turn it off.
+5. Add the custom domain routes to `wrangler.jsonc` (`craftbyzen.com`, with `www` redirecting to the apex) and deploy.
+
+The switch:
+
+6. Change the nameservers at Hover to the ones Cloudflare assigns. Propagation can take up to 24–48 hours.
+7. Send a test email to `jeremy@craftbyzen.com` and check the site over HTTPS.
+
+Rollback: point the nameservers back at Hover. Keep the Netlify site until everything is verified.
+
+## 6. Cleanup
+
+Remove `netlify.toml`, `.netlify/`, the README Netlify badge and instructions, and the commented adapter import in `astro.config.mjs`. Update the colophon (hosting and the "builds the site twice" line). Disable `.github/workflows/astro.yml` if GitHub Pages is no longer needed. Delete the Netlify site last.

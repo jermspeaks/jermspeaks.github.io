@@ -1,0 +1,32 @@
+---
+import BaseBody from "../components/BaseBody.astro";
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import ProseArticle from "../components/ProseArticle.astro";
+import TitleHeading from "../components/TitleHeading.astro";
+---
+
+<!doctype html>
+<html lang="en" data-pagefind-ignore="all">
+  <head>
+    <BaseHead
+      title="Page not found | Craft By Zen"
+      description="This page doesn't exist. Head back to the home page or search the site."
+    />
+    <meta name="robots" content="noindex" />
+  </head>
+  <BaseBody>
+    <Header />
+    <main class="max-w-[65ch] mx-auto">
+      <TitleHeading>Page not found</TitleHeading>
+      <ProseArticle class="mt-8">
+        <p>
+          That page doesn't exist, or it moved. Try the <a href="/">home page</a>
+          or <a href="/search/">search</a>.
+        </p>
+      </ProseArticle>
+    </main>
+    <Footer />
+  </BaseBody>
+</html>

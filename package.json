@@ -8,7 +8,7 @@
     "create:now": "node scripts/create-now.mjs",
     "create:stream": "node scripts/create-stream.mjs",
     "create:writing": "node ./scripts/create-writing.mjs",
-    "deploy": "netlify deploy --build --prod",
+    "deploy": "npm run build && wrangler deploy",
     "dev": "astro dev",
     "metadata:extract": "node scripts/extract-metadata.mjs",
     "preview": "astro preview",
@@ -61,6 +61,7 @@
     "@lucide/svelte": "^1.89.0",
     "bits-ui": "^2.24.0",
     "lucide-svelte": "^1.0.1",
-    "pagefind": "^1.6.0"
+    "pagefind": "^1.6.0",
+    "wrangler": "^4.173.1"
   }
 }
