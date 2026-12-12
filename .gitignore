@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Metadata cache
 .cache/
+
+# wrangler
+.wrangler/

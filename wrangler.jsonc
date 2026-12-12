@@ -1,0 +1,11 @@
+{
+  "name": "craftbyzen",
+  "compatibility_date": "2026-12-11",
+  // Static site: no Worker script, only the built assets.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+  // Custom domain routes are added when the DNS cutover happens
+  // (see docs/cloudflare-migration.md).
+}
