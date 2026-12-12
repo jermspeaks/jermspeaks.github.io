@@ -1,6 +1,6 @@
 ---
 import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
-import AlgoliaSearch from "../../components/AlgoliaSearch.astro";
+import PagefindSearch from "../../components/PagefindSearch.astro";
 import BaseBody from "../../components/BaseBody.astro";
 import BaseHead from "../../components/BaseHead.astro";
 import Footer from "../../components/Footer.astro";
@@ -21,7 +21,7 @@ import searchImg from "../../images/search.png";
 
   <BaseBody>
     <Header searchEnabled={false} />
-    <AlgoliaSearch />
+    <PagefindSearch />
     <Footer />
   </BaseBody>
 </html>

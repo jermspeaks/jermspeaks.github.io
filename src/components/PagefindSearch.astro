@@ -1,0 +1,20 @@
+---
+type Props = {
+  searchId?: string;
+};
+
+const { searchId = "search" } = Astro.props;
+---
+
+<main class="max-w-[65ch] mx-auto">
+  <div id={searchId} class="search-container"></div>
+</main>
+
+<script>
+  import { mountPagefind } from "../utils/pagefind";
+
+  const container = document.querySelector<HTMLElement>(".search-container");
+  if (container) {
+    mountPagefind(container, { autofocus: true });
+  }
+</script>
