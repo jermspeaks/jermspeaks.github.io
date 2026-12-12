@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "astro": "astro",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist --exclude-selectors \"header, footer, nav\"",
     "create:now": "node scripts/create-now.mjs",
     "create:stream": "node scripts/create-stream.mjs",
     "create:writing": "node ./scripts/create-writing.mjs",
@@ -60,6 +60,7 @@
     "@internationalized/date": "^3.12.4",
     "@lucide/svelte": "^1.89.0",
     "bits-ui": "^2.24.0",
-    "lucide-svelte": "^1.0.1"
+    "lucide-svelte": "^1.0.1",
+    "pagefind": "^1.6.0"
   }
 }

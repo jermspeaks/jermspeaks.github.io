@@ -935,3 +935,23 @@ h6 {
     color: rgb(226 232 240);
   }
 }
+
+/* Pagefind search UI (default UI), themed to match the site. */
+:root {
+  --pagefind-ui-font: inherit;
+  --pagefind-ui-primary: #a855f7;
+  --pagefind-ui-text: #222;
+  --pagefind-ui-background: #f9f4ef;
+  --pagefind-ui-border: #d6cfc7;
+  --pagefind-ui-tag: #e0dbd7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pagefind-ui-primary: #c084fc;
+    --pagefind-ui-text: #d6d6e7;
+    --pagefind-ui-background: #1e293b;
+    --pagefind-ui-border: #374151;
+    --pagefind-ui-tag: #111432;
+  }
+}
