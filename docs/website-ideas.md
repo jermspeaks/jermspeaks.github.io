@@ -7,7 +7,6 @@ Parked ideas for craftbyzen.com, roughly prioritized. Move items up or down as i
 ## P1 — Quick wins
 
 - **More playful link hovers.** Prose links already animate on hover/focus; extend small animations to links elsewhere on the site (respect `prefers-reduced-motion`).
-- **Check OG/social cards.** Run key pages through [opengraph.xyz](https://www.opengraph.xyz/) and fix anything missing.
 
 ## P2 — Worthwhile features
 
@@ -71,5 +70,6 @@ Parked ideas for craftbyzen.com, roughly prioritized. Move items up or down as i
 Removed from the list because the site already has them or they no longer apply:
 
 - Code copy buttons, relative dates, placeholder hero/social image, and lite YouTube embeds (PR #926), tag pages with post counts, tags on posts, image captions from alt text (`rehype-figure`), import aliases (`$lib`, `$components`), `tailwind-variants`, a frontmatter generator (`npm run create:writing`), link-preview cards (`LinkPreview`), minified output (Astro does it by default), Svelte components, and the Astro image integration (built into Astro now).
+- OG/social cards checked with opengraph.xyz (0 errors; the remaining warnings are the optional "call-to-action text on the image" and a "short description" reading that comes from the 11-character `author` tag, not the description).
 - A Netlify server/database: the site is now static with no adapter, so this is folded into the media catalogue item.
 - Unclear or unfinished notes: "90s quote style (unknown ref)", "AI has helped in…", the self-contradictory "short feed" (the stream covers this), the MDX table of components, and the media calendar (moved to Slowtube).
