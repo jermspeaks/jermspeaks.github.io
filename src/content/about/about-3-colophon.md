@@ -10,7 +10,7 @@ In printmaking, this is a brief statement at the end of a book or manuscript, ty
 
 This website is built with [Astro](https://astro.build/) and written in Markdown and [MDX](https://mdxjs.com/). Interactive pieces, like the tools in [projects](/project), are [Svelte](https://svelte.dev/) components, and styling is [Tailwind CSS](https://tailwindcss.com/) plus a hand-written stylesheet for long-form text. A few small [remark and rehype](https://unifiedjs.com/) plugins add heading anchors, figure captions, external link icons and callouts.
 
-The source is [on GitHub](https://github.com/jermspeaks/jermspeaks.github.io). Every push to `main` builds the site twice: GitHub Actions deploys it to [GitHub Pages](https://pages.github.com/), and [Netlify](https://www.netlify.com/) builds and hosts it as well.
+The source is [on GitHub](https://github.com/jermspeaks/jermspeaks.github.io). Every push to `main` is built and hosted by [Cloudflare Workers](https://workers.cloudflare.com/), which serves the site as static assets. Search is built at deploy time with [Pagefind](https://pagefind.app/).
 
 The code editors in the playground tools use [CodeMirror](https://codemirror.net/), with code highlighting from [Shiki](https://shiki.style/).
 
@@ -20,11 +20,11 @@ The previous site was built using Jekyll, Sass, Bourbon, Neat, and Netlify. I wr
 
 The [newsletter](/curation/newsletter) is powered by [Buttondown](https://buttondown.email/).
 
-The domain is registered with [Hover](https://www.hover.com/).
+The domain is registered with [Hover](https://www.hover.com/), and its DNS is managed by [Cloudflare](https://www.cloudflare.com/).
 
 ### Costs
 
-Running this site costs about $20 every two years, which is the domain renewal. Hosting on GitHub Pages and Netlify, and the free tiers of Umami and Buttondown, cover the rest.
+Running this site costs about $20 every two years, which is the domain renewal. Hosting on Cloudflare Workers, and the free tiers of Umami and Buttondown, cover the rest.
 
 ### Conversations
 

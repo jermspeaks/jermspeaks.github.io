@@ -8,7 +8,6 @@ import rehypeSlug from "rehype-slug";
 import sitemap from "@astrojs/sitemap";
 import svelte from "@astrojs/svelte";
 import tailwindcss from "@tailwindcss/vite";
-// import netlify from "@astrojs/netlify/static"; // run `npm install @astrojs/netlify` before re-enabling
 
 import { asideAutoImport, asidesRemarkPlugins } from "./integrations/astro-asides";
 
@@ -60,6 +59,4 @@ export default defineConfig({
     svelte(),
     mdx(),
   ],
-  // NOTE: Once we need redirects, we can use the adaptor
-  // adapter: netlify(),
 });

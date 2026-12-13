@@ -1,14 +1,12 @@
 # Website for Craft By Zen
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/ba48845b-90cf-4096-a2a5-816539b2e5a6/deploy-status)](https://app.netlify.com/sites/jermspeaks/deploys)
-![Github Pages Build](https://github.com/jermspeaks/jermspeaks.github.io/actions/workflows/astro.yml/badge.svg)
-
 - [Website](https://craftbyzen.com)
 
 ## Tech Stack
 
-- Astro, Github Pages, MDX, and Netlify
-- Previously used Jekyll, Sass, and Bourbon, and Neat
+- Astro, MDX, Svelte, and Tailwind CSS, with search by Pagefind
+- Hosted on Cloudflare Workers (static assets)
+- Previously used Jekyll, Sass, and Bourbon, and Neat, and was hosted on Netlify and GitHub Pages
 
 ## 🧞 Commands
 
@@ -62,12 +60,16 @@ Copy the formatted components and paste them into your MDX files with manual ove
 ```
 
 ### 4. Commit and Deploy
-Commit your updated MDX files (not the cache). GitHub Actions builds will use the manual overrides for reliable builds.
+Commit your updated MDX files (not the cache). Cloudflare Workers Builds will use the manual overrides for reliable builds.
 
 ## Deployment
 
-If you have the netlify CLI installed, you can run the following command to deploy the site:
+Every push to `main` is built and deployed by Cloudflare Workers Builds (`npm run build`, then `npx wrangler deploy`). The Worker config is in `wrangler.jsonc`, and response headers are in `public/_headers`.
+
+To deploy by hand, log in with `npx wrangler login` and run:
 
 ```sh
-netlify deploy --build --prod
+npm run deploy
 ```
+
+See `docs/cloudflare-migration.md` for how the domain, DNS and email are set up.

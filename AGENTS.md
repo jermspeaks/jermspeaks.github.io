@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guide for AI coding agents (Claude Code, Codex, etc.) working on **Craft By Zen** (craftbyzen.com), Jeremy Wong's personal site. Built with Astro, Svelte 5, MDX, and Tailwind CSS v4. Deployed to GitHub Pages via `.github/workflows/astro.yml` on push to `main`.
+Guide for AI coding agents (Claude Code, Codex, etc.) working on **Craft By Zen** (craftbyzen.com), Jeremy Wong's personal site. Built with Astro, Svelte 5, MDX, and Tailwind CSS v4. Deployed to Cloudflare Workers (static assets, `wrangler.jsonc`) by Workers Builds on push to `main`; response headers live in `public/_headers`.
 
 ## Commands
 

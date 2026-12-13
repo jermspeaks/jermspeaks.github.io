@@ -8,8 +8,8 @@ The site is fully static, so it deploys as Workers Static Assets (`wrangler.json
 - [x] 2. Replace search (Algolia's Netlify extension stops working off Netlify; plan is Pagefind)
 - [x] 3. Connect the GitHub repo to Cloudflare Workers Builds
 - [x] 4. Verify on `*.workers.dev`
-- [ ] 5. Domain and email cutover
-- [ ] 6. Cleanup
+- [x] 5. Domain and email cutover (nameservers at Cloudflare, `craftbyzen.com` attached as a Worker custom domain, `www` redirected by a Redirect Rule, Always Use HTTPS on; email still forwards through Hover's MX record)
+- [x] 6. Cleanup
 
 ## 3. Workers Builds
 
@@ -41,4 +41,6 @@ Rollback: point the nameservers back at Hover. Keep the Netlify site until every
 
 ## 6. Cleanup
 
-Remove `netlify.toml`, `.netlify/`, the README Netlify badge and instructions, and the commented adapter import in `astro.config.mjs`. Update the colophon (hosting and the "builds the site twice" line). Disable `.github/workflows/astro.yml` if GitHub Pages is no longer needed. Delete the Netlify site last.
+Done: removed `netlify.toml`, `.netlify/`, the README Netlify badge and instructions, the commented adapter import, and the GitHub Pages workflow (`.github/workflows/astro.yml`); updated the colophon, README and AGENTS.md.
+
+Still manual: turn off GitHub Pages in the repo settings (Settings → Pages → Unpublish site), and delete the Netlify site once you're sure nothing needs it.
