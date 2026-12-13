@@ -5,7 +5,9 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
-  // Custom domain routes are added when the DNS cutover happens
-  // (see docs/cloudflare-migration.md).
+  },
+  // The Worker is the origin for the apex domain. Cloudflare creates the DNS
+  // record and certificate. "www" is handled by a Redirect Rule (see
+  // docs/cloudflare-migration.md), since a custom domain matches one hostname.
+  "routes": [{ "pattern": "craftbyzen.com", "custom_domain": true }]
 }
