@@ -64,7 +64,7 @@
       </Dialog.Title>
     </Dialog.Header>
     
-    <div class="px-6 pb-4 max-h-[60vh] overflow-y-auto">
+    <div class="px-6 pt-2 pb-4 max-h-[60vh] overflow-y-auto">
       <div id={searchId} class="search-container" use:pagefindContainer></div>
     </div>
   </Dialog.Content>
