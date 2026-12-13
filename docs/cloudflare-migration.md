@@ -8,7 +8,7 @@ The site is fully static, so it deploys as Workers Static Assets (`wrangler.json
 - [x] 2. Replace search (Algolia's Netlify extension stops working off Netlify; plan is Pagefind)
 - [x] 3. Connect the GitHub repo to Cloudflare Workers Builds
 - [x] 4. Verify on `*.workers.dev`
-- [x] 5. Domain and email cutover (nameservers at Cloudflare, `craftbyzen.com` attached as a Worker custom domain, `www` redirected by a Redirect Rule, Always Use HTTPS on; email still forwards through Hover's MX record)
+- [x] 5. Domain and email cutover (nameservers at Cloudflare, `craftbyzen.com` attached as a Worker custom domain, `www` redirected by a Redirect Rule, Always Use HTTPS on; email still forwards through Hover's MX record; see [email-forwarding.md](email-forwarding.md) for an open delivery issue)
 - [x] 6. Cleanup
 
 ## 3. Workers Builds
