@@ -6,6 +6,9 @@
     "directory": "./dist",
     "not_found_handling": "404-page"
   },
+  // Required by `wrangler preview`, which Workers Builds runs for branch
+  // previews. Empty because previews use the same top-level settings.
+  "previews": {},
   // The Worker is the origin for the apex domain. Cloudflare creates the DNS
   // record and certificate. "www" is handled by a Redirect Rule (see
   // docs/cloudflare-migration.md), since a custom domain matches one hostname.
