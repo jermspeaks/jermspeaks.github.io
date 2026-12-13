@@ -5,9 +5,9 @@ The site is fully static, so it deploys as Workers Static Assets (`wrangler.json
 ## Status
 
 - [x] 1. Repo prep: `wrangler.jsonc`, `public/_headers`, `src/pages/404.astro`, `wrangler` dev dependency
-- [ ] 2. Replace search (Algolia's Netlify extension stops working off Netlify; plan is Pagefind)
-- [ ] 3. Connect the GitHub repo to Cloudflare Workers Builds
-- [ ] 4. Verify on `*.workers.dev`
+- [x] 2. Replace search (Algolia's Netlify extension stops working off Netlify; plan is Pagefind)
+- [x] 3. Connect the GitHub repo to Cloudflare Workers Builds
+- [x] 4. Verify on `*.workers.dev`
 - [ ] 5. Domain and email cutover
 - [ ] 6. Cleanup
 
@@ -30,7 +30,7 @@ Before the switch:
 2. Add `craftbyzen.com` to Cloudflare as a zone (free plan) and compare its imported records with the export.
 3. Set up **Cloudflare Email Routing** for `jeremy@craftbyzen.com` and verify the destination address. It adds its own MX and SPF records, so don't copy Hover's mail records.
 4. If DNSSEC is on at Hover, turn it off.
-5. Add the custom domain routes to `wrangler.jsonc` (`craftbyzen.com`, with `www` redirecting to the apex) and deploy.
+5. Add the `craftbyzen.com` custom domain route to `wrangler.jsonc` once the zone is Active, after deleting the existing `A @` record (a custom domain can't be created over existing records). Then handle `www` in the dashboard: delete the `www` CNAME, add a proxied `AAAA` record `www` → `100::`, and create a Redirect Rule from `www.craftbyzen.com` to `https://craftbyzen.com` (keeping path and query).
 
 The switch:
 
