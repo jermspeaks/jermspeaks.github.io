@@ -8,7 +8,12 @@ import { excerpt } from '../../utils/excerpt';
 type Props = CollectionEntry<"writing">;
 
 export async function getStaticPaths() {
-  const posts = await getCollection("writing");
+  // Drafts are not built in production, so they get no page, sitemap entry or
+  // search result. In dev they stay reachable by URL for previewing.
+  const posts = await getCollection(
+    "writing",
+    ({ data }) => import.meta.env.DEV || !data.draft,
+  );
   return posts.map((post: Props) => ({
     params: { slug: post.id },
     props: post,

@@ -16,7 +16,9 @@ type Props = {
 
 const topTags = ["popular", "newsletter", "archive"];
 
-const posts = await getCollection("writing");
+const posts = (await getCollection("writing")).filter(
+  (post) => !post.data.draft,
+);
 const streams = await getCollection("stream");
 const collections = [...posts, ...streams];
 
